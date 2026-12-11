@@ -12,7 +12,7 @@ const link = "text-muted transition hover:text-ink";
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-background">
+    <footer className="font-[family-name:var(--font-montserrat)] relative overflow-hidden border-t border-line bg-background">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col gap-8 py-14 sm:flex-row sm:items-center sm:justify-between">
           <Logo />
@@ -29,7 +29,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-line">
-        <p className="label mx-auto max-w-7xl px-5 py-6 text-muted sm:px-8">
+        <p className="font-[family-name:var(--font-montserrat)] text-[0.72rem] font-medium tracking-[0.16em] uppercase mx-auto max-w-7xl px-5 py-6 text-muted sm:px-8">
           © <CurrentYear /> ArgusLane. All rights reserved.
         </p>
       </div>

@@ -6,7 +6,7 @@ import ArgusRgus from "./ArgusRgus";
 export default function Logo({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex items-baseline ${className}`}>
-      <span className="text-xl tracking-tight">
+      <span className="font-sans text-xl tracking-tight">
         <ArgusRgus />
         <span className="font-light text-ink">Lane</span>
       </span>

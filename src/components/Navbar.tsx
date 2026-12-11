@@ -62,7 +62,7 @@ export default function Navbar() {
                 <Link
                   href={l.href}
                   aria-current={active ? "page" : undefined}
-                  className={`label relative py-2 transition-colors hover:text-ink ${
+                  className={`font-[family-name:var(--font-montserrat)] text-[0.72rem] font-medium tracking-[0.16em] uppercase relative py-2 transition-colors hover:text-ink ${
                     active ? "text-ink" : "text-muted"
                   }`}
                 >
@@ -106,7 +106,7 @@ export default function Navbar() {
                   href={l.href}
                   onClick={close}
                   aria-current={active ? "page" : undefined}
-                  className={`font-display block rounded-lg px-3 py-3 text-3xl hover:text-accent ${
+                  className={`font-[family-name:var(--font-montserrat)] block rounded-lg px-3 py-3 text-2xl font-medium hover:text-accent ${
                     active ? "text-accent" : "text-ink"
                   }`}
                 >
