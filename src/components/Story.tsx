@@ -7,10 +7,10 @@ import OutlineButton from "./OutlineButton";
 const chapters = [
   "In Greek myth, Argus was a giant with a hundred eyes. Some stayed open while others rested, so nothing crossed his gate unseen. We took his name for what enterprises need from AI: *full sight*, and a guardian worth trusting.",
   "For decades, software was something people operated, one form, one menu, one click at a time. Large language models changed the interface. Work can now be described in plain language, and software can *read, reason and act* on it.",
-  "There are two ways to bring AI into a company. One adds it on top of how work already runs. The other rebuilds the work with AI inside it from the start. We call the second one *AI-native*, and it is where we focus.",
+  "Here's to being honest- there are two ways to bring AI into a company. One adds it on top of how work already runs. The other rebuilds the work with AI inside it from the start. We call the second one *AI-native*, and it is where we focus.",
   "We believe language models are becoming a framework for the enterprise, much as databases and cloud platforms did before them. Not a feature inside one tool, but a *shared layer* that teams, systems and agents build on.",
-  "A framework is only as sound as what it stands on. A model that does not know your rules gives confident answers about someone else's company. So your knowledge must be *captured, structured and owned by you*, and every action permissioned, evaluated and logged. That is what Atlas is for.",
-  "We want people to drive this. Not watch it happen, and not hand the wheel to a model. People decide where AI should work, where it must stop and when a person takes over. We *map the road*, say plainly where AI does not belong, and *build the lanes* that keep people in control.",
+  "A framework is only as sound as what it stands on. A model that does not know your rules answers confidently about someone else's company. So your knowledge must be *captured and owned by you*, and every action logged. That is what Atlas is for.",
+  "We want people to drive this, and not hand the wheel to a model. We *map the road*, say plainly where AI does not belong, and *build the lanes* that keep people in control to build a stronger & longer path for your company.",
 ];
 
 type Word = { text: string; accent: boolean };
@@ -103,7 +103,7 @@ export default function Story() {
       <section className="border-t border-line px-5 py-28 sm:px-8 sm:py-40">
         <div className="mx-auto max-w-6xl">
           <h2 className="font-display max-w-4xl text-4xl leading-[1.05] text-ink sm:text-6xl lg:text-7xl">
-            let&apos;s build it with people in the <span className="text-accent">driver&apos;s seat.</span>
+            let&apos;s build with people in the <span className="text-accent">driver&apos;s seat.</span>
           </h2>
           <OutlineButton href="/contact" className="mt-12">
             Contact us
