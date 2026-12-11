@@ -1,31 +1,66 @@
 @import "tailwindcss";
 
 /* =====================================================================
-   BRAND PALETTE (dark-first). Change these five values to re-theme.
+   BRAND PALETTE. Change these five values to re-theme both modes.
    ===================================================================== */
 :root {
-  --c1: #000000; /* void: page background */
-  --c2: #092328; /* deep teal: cards, panels */
-  --c3: #1f150c; /* warm umber: glows, warm panels */
-  --c4: #4a70a9; /* steel blue: primary */
-  --c5: #8fabd4; /* sky: accent, highlights, text on dark */
+  --c1: #000000;
+  /* black: used only for text on light accents */
+  --c2: #092328;
+  /* deep teal: text on light, base of the dark theme */
+  --c3: #1f150c;
+  /* warm umber */
+  --c4: #4a70a9;
+  /* steel blue: primary and accent on light */
+  --c5: #8fabd4;
+  /* sky: accent on dark, tints on light */
+
+  /* Light theme (default): white base, brand colour for trust */
+  --bg: #ffffff;
+  --surface: color-mix(in oklab, var(--c5) 11%, #ffffff);
+  --card: color-mix(in oklab, var(--c5) 18%, #ffffff);
+  --ink: var(--c2);
+  --muted: color-mix(in oklab, var(--c2) 66%, #ffffff);
+  --line: color-mix(in oklab, var(--c2) 15%, #ffffff);
+  --line-strong: color-mix(in oklab, var(--c2) 38%, #ffffff);
+  --accent: var(--c4);
+  --on-accent: #ffffff;
+  --warm: color-mix(in oklab, var(--c3) 7%, #ffffff);
+  --tint: color-mix(in oklab, var(--c4) 9%, #ffffff);
+  color-scheme: light;
+}
+
+/* Dark theme: deep teal, never pure black */
+:root[data-theme="dark"] {
+  --bg: color-mix(in oklab, var(--c2) 62%, #000000);
+  --surface: color-mix(in oklab, var(--c2) 86%, #000000);
+  --card: var(--c2);
+  --ink: #eef3fa;
+  --muted: color-mix(in oklab, var(--c5) 62%, #6f7780);
+  --line: color-mix(in oklab, var(--c5) 18%, transparent);
+  --line-strong: color-mix(in oklab, var(--c5) 40%, transparent);
+  --accent: var(--c5);
+  --on-accent: #000000;
+  --warm: var(--c3);
+  --tint: color-mix(in oklab, var(--c4) 16%, var(--bg));
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--c1);
-  --color-card: var(--c2);
-  --color-warm: var(--c3);
+  --color-background: var(--bg);
+  --color-card: var(--card);
+  --color-warm: var(--warm);
   --color-primary: var(--c4);
   --color-primary-dark: color-mix(in oklab, var(--c4) 70%, black);
-  --color-primary-light: color-mix(in oklab, var(--c4) 16%, black);
-  --color-accent: var(--c5);
-  --color-accent-light: color-mix(in oklab, var(--c5) 10%, black);
-
-  /* Section tint: a whisper of the deep teal over black */
-  --color-surface: color-mix(in oklab, var(--c2) 14%, black);
-  --color-ink: #eef3fa;
-  --color-muted: color-mix(in oklab, var(--c5) 62%, #6f7780);
-  --color-line: color-mix(in oklab, var(--c5) 16%, transparent);
+  --color-primary-light: var(--tint);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--tint);
+  --color-on-accent: var(--on-accent);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -35,25 +70,48 @@
   --animate-float: float 9s ease-in-out infinite;
 
   @keyframes marquee {
-    to { transform: translateX(-50%); }
+    to {
+      transform: translateX(-50%);
+    }
   }
+
   @keyframes scan {
-    0%, 100% { transform: translateY(-8%); opacity: 0.0; }
-    15%, 85% { opacity: 1; }
-    50% { transform: translateY(108%); }
+
+    0%,
+    100% {
+      transform: translateY(-8%);
+      opacity: 0.0;
+    }
+
+    15%,
+    85% {
+      opacity: 1;
+    }
+
+    50% {
+      transform: translateY(108%);
+    }
   }
+
   @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-14px); }
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-14px);
+    }
   }
 }
 
 html {
-  scrollbar-width: none; /* hide the scrollbar; scrolling still works */
+  scrollbar-width: none;
+  /* hide the scrollbar; scrolling still works */
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
-  color-scheme: dark;
-  background: var(--c1);
+  background: var(--bg);
 }
 
 body {
@@ -64,11 +122,15 @@ body {
 
 ::selection {
   background: color-mix(in oklab, var(--c5) 35%, transparent);
-  color: #fff;
+  color: var(--ink);
 }
 
 /* Display type: bold, tight sans-serif for big statements */
-.font-display { font-family: var(--font-geist-sans), system-ui, sans-serif; font-weight: 500; letter-spacing: -0.035em; }
+.font-display {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
 
 /* Small mono label, the "instrument readout" voice of the brand */
 .label {
@@ -93,16 +155,37 @@ body {
   border: 1px solid var(--color-line);
   transition: border-color 0.3s;
 }
-.slab:hover { border-color: color-mix(in oklab, var(--c5) 45%, transparent); }
+
+.slab:hover {
+  border-color: var(--line-strong);
+}
 
 /* Scroll reveal (driven by <Reveal>) */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s cubic-bezier(.2,.7,.2,1), transform 0.9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
-.reveal.is-in { opacity: 1; transform: none; }
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(.2, .7, .2, 1), transform 0.9s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: var(--d, 0ms);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; }
-  *, *::before, *::after {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -114,8 +197,28 @@ body {
 .story-word {
   opacity: clamp(0.14, calc(0.14 + (var(--p) * var(--n) * 1.3 - var(--i)) * 0.35), 1);
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .story-word { opacity: 1; }
+  .story-word {
+    opacity: 1;
+  }
 }
 
-html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth theme switch: colours fade for a moment while the .theme-transition class is on <html> */
+@media (prefers-reduced-motion: no-preference) {
+
+  .theme-transition,
+  .theme-transition *,
+  .theme-transition *::before,
+  .theme-transition *::after {
+    transition-property: background-color, color, border-color, fill, stroke, outline-color !important;
+    transition-duration: 0.6s !important;
+    transition-timing-function: ease !important;
+    transition-delay: 0s !important;
+  }
+}

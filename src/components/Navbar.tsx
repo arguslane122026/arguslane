@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
+import ThemeToggle from "./ThemeToggle";
 import OutlineButton from "./OutlineButton";
 import { navLinks } from "@/lib/content";
 
@@ -41,7 +42,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        solid ? "border-b border-line bg-black/80 backdrop-blur-xl" : "bg-transparent"
+        solid ? "border-b border-line bg-background/85 backdrop-blur-xl" : "bg-transparent"
       }`}
     >
       <nav
@@ -52,6 +53,7 @@ export default function Navbar() {
           <Logo />
         </Link>
 
+        <div className="flex items-center gap-8 lg:gap-10">
         <ul className="hidden items-center gap-9 lg:flex">
           {navLinks.map((l) => {
             const active = isActive(l.href);
@@ -71,9 +73,11 @@ export default function Navbar() {
           })}
         </ul>
 
-        <button
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-ink hover:bg-white/10 lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-ink hover:bg-ink/10 lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -83,6 +87,8 @@ export default function Navbar() {
             {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
           </svg>
         </button>
+        </div>
+        </div>
       </nav>
 
       <div

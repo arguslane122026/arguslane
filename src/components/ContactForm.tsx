@@ -85,7 +85,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="w-full border border-white/30 px-9 py-4 text-sm font-semibold uppercase tracking-[0.28em] text-ink transition hover:border-accent hover:text-accent disabled:opacity-60 sm:w-auto"
+        className="w-full border border-line-strong px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.24em] text-ink transition hover:border-accent hover:text-accent disabled:opacity-60 sm:w-auto"
       >
         {status === "sending" ? "Sending..." : "Send message"}
       </button>
