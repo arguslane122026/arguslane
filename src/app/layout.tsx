@@ -16,11 +16,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Argus Lane | Applied AI Consulting and AI-native Wayfinding",
-    template: "%s | Argus Lane",
+    default: "ArgusLane | Applied AI Consulting and AI-native Wayfinding",
+    template: "%s | ArgusLane",
   },
   description:
-    "Argus Lane is an applied AI consulting and AI-native wayfinding firm helping enterprises decide with evidence and deploy with control.",
+    "ArgusLane is an applied AI consulting and AI-native wayfinding firm helping enterprises decide with evidence and deploy with control.",
 };
 
 export const viewport: Viewport = {

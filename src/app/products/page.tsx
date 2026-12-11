@@ -25,7 +25,7 @@ const listings = [
     description:
       "Private AI built around your company, where you can see everything and stay in charge, kept in your environment.",
     points: [
-      "Built in your environment, or managed in the Argus Lane Knowledge Centre",
+      "Built in your environment, or managed in the ArgusLane Knowledge Centre",
       "Cleaned, structured knowledge base with a downloadable export",
       "Permissions, guardrails and audit trail switched on",
       "Evaluated for accuracy, refusals and data leaks",

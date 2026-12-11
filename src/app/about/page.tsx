@@ -7,7 +7,7 @@ import { differentiators, principles } from "@/lib/content";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "At Argus Lane, we give vendor-neutral advice, honest go or no-go calls, outputs you own, and evaluation before launch.",
+    "At ArgusLane, we give vendor-neutral advice, honest go or no-go calls, outputs you own, and evaluation before launch.",
 };
 
 export default function AboutPage() {
@@ -40,7 +40,7 @@ export default function AboutPage() {
               the loop.&rdquo;
             </p>
             <p className="label mt-6 text-muted">
-              The Argus Lane promise
+              The ArgusLane promise
             </p>
           </div>
         </div>

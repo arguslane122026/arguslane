@@ -48,7 +48,7 @@ export default function Navbar() {
         className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:h-20"
         aria-label="Main"
       >
-        <Link href="/" aria-label="Argus Lane home" onClick={close}>
+        <Link href="/" aria-label="ArgusLane home" onClick={close}>
           <Logo />
         </Link>
 
@@ -76,10 +76,6 @@ export default function Navbar() {
             );
           })}
         </ul>
-
-        <OutlineButton href="/contact" size="sm" className="hidden lg:inline-flex">
-          Contact us
-        </OutlineButton>
 
         <button
           type="button"

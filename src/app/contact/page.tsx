@@ -5,7 +5,7 @@ import Contact from "@/components/Contact";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Talk to us at Argus Lane to scope your AI work and get a proposal.",
+    "Talk to us at ArgusLane to scope your AI work and get a proposal.",
 };
 
 export default function ContactPage() {

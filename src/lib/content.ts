@@ -1,5 +1,5 @@
 /* =====================================================================
-   SITE CONTENT: sourced from "Argus Lane launch services (v1)".
+   SITE CONTENT: sourced from "ArgusLane launch services (v1)".
    - Service, package, agent and Atlas text is copied exactly from the sheets.
    - Anything else is written to stay within what the sheets state.
    ===================================================================== */
@@ -275,7 +275,7 @@ export const services: Service[] = [
     size: "Project to Ongoing",
     timeline: "Ongoing, monthly",
     howWeWork: [
-      "Fractional product ownership: a named Argus Lane product owner for your AI product, part-time",
+      "Fractional product ownership: a named ArgusLane product owner for your AI product, part-time",
       "Sprint planning, reviews and stakeholder updates",
       "Coordination with your engineers, vendors and partners",
     ],
@@ -351,7 +351,7 @@ export const packageGroups: { title: string; blurb: string; items: Pkg[] }[] = [
       { name: "Atlas: design", covers: "Knowledge and control standard for your enterprise; services 28 to 31, 34 to 36", timeline: "4 to 8 weeks" },
       { name: "Atlas: build", covers: "Your company's own Atlas, delivered with your team or a partner", timeline: "6 to 12 weeks" },
       { name: "Client-owned (monthly)", covers: "Built in their environment; we maintain it", timeline: "Ongoing" },
-      { name: "Argus Lane Knowledge Centre (monthly)", covers: "Managed by us, with our rulesets, governance and monitoring", timeline: "Ongoing" },
+      { name: "ArgusLane Knowledge Centre (monthly)", covers: "Managed by us, with our rulesets, governance and monitoring", timeline: "Ongoing" },
     ],
   },
   {
@@ -542,6 +542,6 @@ export const faqs = [
   },
   {
     q: "Where does Atlas run?",
-    a: "Client-owned, built in your environment and maintained by us, or in the Argus Lane Knowledge Centre, managed by us.",
+    a: "Client-owned, built in your environment and maintained by us, or in the ArgusLane Knowledge Centre, managed by us.",
   },
 ];

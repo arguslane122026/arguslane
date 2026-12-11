@@ -19,7 +19,7 @@ export default function Footer() {
           <div>
             <Logo />
             {/* <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">
-              At Argus Lane, we provide applied AI consulting and AI-native wayfinding for the enterprise.
+              At ArgusLane, we provide applied AI consulting and AI-native wayfinding for the enterprise.
             </p> */}
           </div>
 
@@ -38,7 +38,7 @@ export default function Footer() {
 
       <div className="border-t border-line">
         <p className="label mx-auto max-w-7xl px-5 py-6 text-muted sm:px-8">
-          © <CurrentYear /> Argus Lane. All rights reserved.
+          © <CurrentYear /> ArgusLane. All rights reserved.
         </p>
       </div>
     </footer>
