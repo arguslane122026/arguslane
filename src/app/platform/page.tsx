@@ -3,16 +3,18 @@ import PageHeader from "@/components/PageHeader";
 import OutlineButton from "@/components/OutlineButton";
 import CtaBanner from "@/components/CtaBanner";
 import Reveal from "@/components/Reveal";
+import ArgusName from "@/components/ArgusName";
 
 export const metadata: Metadata = {
-  title: "Products",
+  title: "Platform",
   description:
-    "Argus Atlas, coming soon, and Your Enterprise Atlas, the knowledge and control layer built for your company.",
+    "ArgusAtlas, coming soon, and Your Enterprise Atlas, the knowledge and control layer built for your company.",
 };
 
 const listings = [
   {
-    name: "Argus Atlas",
+    name: "ArgusAtlas",
+    suffix: "Atlas" as string | null,
     status: "Coming soon",
     description:
       "Your company's control center, where you can see everything it knows and stay in charge.",
@@ -21,6 +23,7 @@ const listings = [
   },
   {
     name: "Your Enterprise Atlas",
+    suffix: null as string | null,
     // status: "Available as a service",
     description:
       "Private AI built around your company, where you can see everything and stay in charge, kept in your environment.",
@@ -34,12 +37,12 @@ const listings = [
   },
 ];
 
-export default function ProductsPage() {
+export default function PlatformPage() {
   return (
     <>
       <PageHeader
         title="built to give AI a reliable source."
-        description="Our products turn company knowledge into something AI tools and agents can trust."
+        description="Our platform turns company knowledge into something AI tools and agents can trust."
       />
 
       <section className="bg-background pb-24 sm:pb-32">
@@ -51,7 +54,9 @@ export default function ProductsPage() {
                   <p className="label text-muted lg:col-span-1">{String(i + 1).padStart(2, "0")}</p>
                   <div className="lg:col-span-6">
                     <div className="flex flex-wrap items-center gap-4">
-                      <h2 className="font-display text-4xl text-ink sm:text-5xl">{l.name}</h2>
+                      <h2 className="font-display text-4xl text-ink sm:text-5xl">
+                        {l.suffix ? <ArgusName suffix={l.suffix} /> : l.name}
+                      </h2>
                       {l.status && (
                         <span className="label rounded-full border border-line px-3 py-1 text-accent">
                           {l.status}

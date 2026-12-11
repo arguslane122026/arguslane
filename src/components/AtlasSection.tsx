@@ -15,7 +15,7 @@ const proof = [
   "Evaluated for accuracy, refusals and data leaks",
 ];
 
-/** Showcase for Argus Atlas: the knowledge and control layer, also offered as a service. */
+/** Showcase for ArgusAtlas: the knowledge and control layer, also offered as a service. */
 export default function AtlasSection() {
   return (
     <section id="atlas" className="relative border-t border-line bg-background py-24 sm:py-32">
@@ -26,7 +26,7 @@ export default function AtlasSection() {
             your company&apos;s knowledge, under your control.
           </h2>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            Argus Atlas is the knowledge and control layer that AI tools and
+            ArgusAtlas is the knowledge and control layer that AI tools and
             agents work from. Hosted in your environment, or managed by us.
           </p>
 

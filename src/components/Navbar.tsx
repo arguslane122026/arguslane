@@ -65,12 +65,6 @@ export default function Navbar() {
                   }`}
                 >
                   {l.label}
-                  <span
-                    className={`absolute inset-x-0 -bottom-0.5 h-px bg-accent transition-opacity ${
-                      active ? "opacity-100" : "opacity-0"
-                    }`}
-                    aria-hidden="true"
-                  />
                 </Link>
               </li>
             );
