@@ -1,38 +1,32 @@
 import MoreLink from "./MoreLink";
+import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { differentiators } from "@/lib/content";
 
 export default function WhyUs() {
   return (
-    <section id="why-us" className="bg-white py-20 sm:py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
-        <div>
+    <section id="why-us" className="bg-background py-24 sm:py-32">
+      <div className="mx-auto grid max-w-7xl items-start gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
+        <Reveal className="lg:sticky lg:top-28">
           <SectionHeading
             center={false}
-            eyebrow="Why Argus Lane"
-            title="A partner that sees the whole picture"
-            description="Named after Argus, the all-seeing guardian of myth, we keep watch over every detail of your AI initiative: business value, data, technology, people and risk."
+            title="we will tell you when the answer is no."
+            description="Use-case scoring ends in a go, wait or no-go call, with the reason. We say plainly where AI should not be used."
           />
-          <MoreLink href="/why-argus-lane" className="mt-8">
-            More about Argus Lane
+          <MoreLink href="/about" className="mt-10">
+            Read more about us
           </MoreLink>
-        </div>
+        </Reveal>
 
         <div className="grid gap-5 sm:grid-cols-2">
           {differentiators.map((d, i) => (
-            <div
-              key={d.title}
-              className={`rounded-2xl border p-6 ${
-                i % 3 === 0
-                  ? "border-primary/15 bg-primary-light"
-                  : "border-accent/20 bg-accent-light"
-              }`}
-            >
-              <h3 className="text-lg font-semibold text-primary-dark">{d.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                {d.description}
-              </p>
-            </div>
+            <Reveal key={d.title} delay={i * 80}>
+              <div className="slab h-full rounded-sm p-7">
+                <span className="label text-accent">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="font-display mt-6 text-3xl text-ink">{d.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted">{d.description}</p>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>

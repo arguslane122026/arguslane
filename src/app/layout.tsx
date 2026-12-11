@@ -16,15 +16,15 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Argus Lane | AI Consulting & Solutions",
+    default: "Argus Lane | Applied AI Consulting and AI-native Wayfinding",
     template: "%s | Argus Lane",
   },
   description:
-    "Argus Lane is an AI consulting company helping businesses plan, build and scale AI: strategy, generative AI, AI agents, machine learning, data engineering and responsible AI.",
+    "Argus Lane is an applied AI consulting and AI-native wayfinding firm helping enterprises decide with evidence and deploy with control.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#000000",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -32,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
     >
       <body className="min-h-full flex flex-col">
         <Navbar />

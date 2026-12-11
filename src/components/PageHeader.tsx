@@ -1,81 +1,32 @@
-import LoopVideo from "./LoopVideo";
-
 /**
  * Banner at the top of every inner page.
- * Pass `backgroundVideo` (a path in /public) to play a looping video behind the
- * text, styled like the home page hero.
- * `videoPosition` sets which part of the video stays in view when it is cropped
- * (CSS object-position, e.g. "center 30%"; a lower % shows more of the top).
+ * Pass `backgroundVideo` (a path in /public) for a looping video behind the text.
+ * `videoPosition` sets which part of the video stays in view (CSS object-position).
  */
 export default function PageHeader({
-  eyebrow,
   title,
   description,
   backgroundVideo,
-  videoPosition = "center",
 }: {
-  eyebrow: string;
   title: string;
   description: string;
   backgroundVideo?: string;
-  videoPosition?: string;
+  videoPosition?: string; // unused: backgrounds are static now
 }) {
   return (
     <section
-      className={`relative isolate overflow-hidden bg-surface ${
+      className={`relative isolate overflow-hidden bg-background ${
         backgroundVideo
           ? "flex min-h-[60svh] items-center pb-16 pt-28 sm:pt-32"
-          : "pb-16 pt-32 sm:pb-20 sm:pt-40"
+          : "pb-16 pt-32 sm:pb-24 sm:pt-44"
       }`}
     >
-      {backgroundVideo ? (
-        <>
-          {/* Full-bleed background video across the whole banner */}
-          <LoopVideo
-            src={backgroundVideo}
-            style={{ objectPosition: videoPosition }}
-            className="absolute inset-0 -z-10 h-full w-full object-cover"
-          />
-          {/* Light overlays keep dark text readable while the video shows through */}
-          <div className="absolute inset-0 -z-10 bg-white/45" aria-hidden="true" />
-          <div
-            className="absolute inset-0 -z-10 bg-gradient-to-r from-white/95 via-white/75 to-white/10"
-            aria-hidden="true"
-          />
-          <div
-            className="absolute inset-0 -z-10 bg-gradient-to-br from-primary/10 via-transparent to-accent/15 mix-blend-multiply"
-            aria-hidden="true"
-          />
-          <div
-            className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-white to-transparent"
-            aria-hidden="true"
-          />
-        </>
-      ) : (
-        <>
-          <div
-            className="absolute -right-32 -top-32 -z-10 h-96 w-96 rounded-full bg-accent/20 blur-3xl"
-            aria-hidden="true"
-          />
-          <div
-            className="absolute -bottom-40 -left-32 -z-10 h-96 w-96 rounded-full bg-primary/15 blur-3xl"
-            aria-hidden="true"
-          />
-        </>
-      )}
 
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
-          {eyebrow}
-        </p>
-        <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">
+        <h1 className="font-display max-w-5xl text-5xl leading-[1] tracking-tight text-ink sm:text-6xl lg:text-7xl">
           {title}
         </h1>
-        <span
-          className="mt-6 block h-1 w-16 rounded-full bg-gradient-to-r from-primary to-accent"
-          aria-hidden="true"
-        />
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink/75 sm:text-lg lg:text-xl">
+        <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted sm:text-lg lg:text-xl">
           {description}
         </p>
       </div>

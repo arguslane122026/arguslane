@@ -1,8 +1,12 @@
+/* =====================================================================
+   SITE CONTENT: sourced from "Argus Lane launch services (v1)".
+   - Service, package, agent and Atlas text is copied exactly from the sheets.
+   - Anything else is written to stay within what the sheets state.
+   ===================================================================== */
+
 export const navLinks = [
-  { href: "/services", label: "Services" },
-  { href: "/approach", label: "Approach" },
-  { href: "/why-argus-lane", label: "Why Argus Lane" },
-  { href: "/industries", label: "Industries" },
+  { href: "/about", label: "About" },
+  { href: "/products", label: "Products" },
   { href: "/contact", label: "Contact" },
 ] as const;
 
@@ -16,355 +20,528 @@ export type IconName =
   | "eye"
   | "cap";
 
+/* ------------------------------ Services ------------------------------ */
+
+export type TierKey = "map" | "route" | "run" | "atlas" | "retainer";
+
 export type Service = {
+  id: number; // "Menu #" in the sheet
   slug: string;
-  icon: IconName;
-  title: string;
-  description: string;
-  points: string[];
-  overview: string;
-  deliverables: string[];
-  outcomes: string[];
+  tier: TierKey;
+  tierNote?: string;
+  name: string;
+  size: string;
+  timeline: string;
+  howWeWork: string[]; // Pointer 1
+  whatYouGet: string[]; // Pointer 2
+  goodToKnow: string; // Pointer 3
 };
+
+export const tiers: {
+  key: TierKey;
+  title: string;
+  icon: IconName;
+  description: string;
+}[] = [
+  {
+    key: "map",
+    title: "Map",
+    icon: "eye",
+    description: "Find where AI fits: opportunity scan, workflow mapping and use-case scoring.",
+  },
+  {
+    key: "route",
+    title: "Route",
+    icon: "strategy",
+    description: "Decide the path: feasibility, pilot design, vendor selection and AI policy.",
+  },
+  {
+    key: "run",
+    title: "Run",
+    icon: "agent",
+    description: "Redesign work around AI: process, agent specs, evaluation, training and ownership.",
+  },
+  {
+    key: "atlas",
+    title: "Atlas",
+    icon: "pipeline",
+    description: "Capture the rules, decision logic and exceptions that AI tools and agents rely on.",
+  },
+  {
+    key: "retainer",
+    title: "Retainer",
+    icon: "shield",
+    description: "Ongoing advisory: standing calls, async support and decision support.",
+  },
+];
 
 export const services: Service[] = [
   {
-    slug: "ai-strategy",
-    icon: "strategy",
-    title: "AI Strategy & Readiness",
-    description:
-      "Find where AI creates real value in your business, and build a roadmap your team can execute.",
-    points: ["Opportunity mapping", "Readiness assessment", "ROI-driven roadmap"],
-    overview:
-      "We work with your leadership team to separate AI hype from real opportunity. Together we assess your data, systems and skills, prioritise use cases by value and feasibility, and turn them into a practical, phased roadmap.",
-    deliverables: [
-      "AI opportunity assessment and use-case backlog",
-      "Data and technology readiness review",
-      "Prioritised roadmap with business cases",
-      "Operating model and governance recommendations",
+    id: 1,
+    slug: "ai-opportunity-scan",
+    tier: "map",
+    name: "AI opportunity scan and workflow mapping",
+    size: "Sprint",
+    timeline: "1 to 2 weeks",
+    howWeWork: [
+      "Process discovery: we interview teams and walk through how work actually flows",
+      "Stakeholder mapping across teams, handoffs and systems",
+      "Baseline of volumes, effort and turnaround time",
     ],
-    outcomes: [
-      "Clarity on where to invest first",
-      "Leadership alignment on AI goals",
-      "A plan your team can start on straight away",
+    whatYouGet: [
+      "AI opportunity heatmap: a workflow map with AI opportunities marked",
+      "Manual hotspots ranked by effort lost",
+      "Shortlist of quick wins and longer-term bets",
+    ],
+    goodToKnow: "We need access to the people who do the work, not only their managers",
+  },
+  {
+    id: 2,
+    slug: "use-case-scoring",
+    tier: "map",
+    name: "Use-case scoring",
+    size: "Sprint",
+    timeline: "1 week",
+    howWeWork: [
+      "Value, risk and feasibility matrix: each use case is scored on value, risk and data readiness",
+      "Scoring weights agreed with your leadership before ranking",
+      "Dependency check across data, systems and teams",
+    ],
+    whatYouGet: [
+      "Stage-gate decision: a go, wait or no-go call for every use case, with the reason",
+      "Prioritised use-case portfolio",
+      "Conditions that would move a wait to a go",
+    ],
+    goodToKnow: "We say plainly where AI should not be used",
+  },
+  {
+    id: 4,
+    slug: "feasibility-report",
+    tier: "route",
+    tierNote: "short version in Map",
+    name: "Feasibility report",
+    size: "Sprint to Project",
+    timeline: "2 to 4 weeks",
+    howWeWork: [
+      "Techno-commercial feasibility: whether it can be done, with which tools, at what cost and risk",
+      "Build, buy or partner options compared",
+      "Indicative running costs at pilot and at scale",
+    ],
+    whatYouGet: [
+      "Data readiness gap analysis: data gaps and what must be fixed first",
+      "Risk register with mitigations",
+      "Recommendation memo for leadership sign-off",
+    ],
+    goodToKnow: "You can stop here; the report stands on its own",
+  },
+  {
+    id: 9,
+    slug: "pilot-design",
+    tier: "route",
+    name: "Pilot design and phased rollout plan",
+    size: "Sprint",
+    timeline: "1 to 2 weeks",
+    howWeWork: [
+      "Proof-of-value selection: we pick the first use case to pilot and explain why",
+      "Pilot scope, user group and data boundaries",
+      "Baseline captured before the pilot starts",
+    ],
+    whatYouGet: [
+      "Exit criteria and KPIs: success, stop and go criteria set before work starts",
+      "Measurement plan with named owners",
+      "Review checkpoints and a scale-or-stop decision",
+    ],
+    goodToKnow: "Includes rollout steps, owners and dependencies",
+  },
+  {
+    id: 11,
+    slug: "vendor-selection",
+    tier: "route",
+    name: "Tool, model and vendor selection",
+    size: "Sprint",
+    timeline: "1 to 2 weeks",
+    howWeWork: [
+      "Vendor-neutral evaluation: options compared against your needs, budget and existing systems",
+      "Requirements split into must-have and good-to-have",
+      "Security, data residency and integration checks",
+    ],
+    whatYouGet: [
+      "Weighted scorecard: a shortlist, a recommendation and the trade-offs",
+      "Total cost of ownership comparison",
+      "Demo script so vendors are tested on the same tasks",
+    ],
+    goodToKnow: "Includes an RFP draft where one is needed",
+  },
+  {
+    id: 49,
+    slug: "ai-acceptable-use-policy",
+    tier: "route",
+    name: "AI acceptable-use policy",
+    size: "Sprint",
+    timeline: "1 to 2 weeks",
+    howWeWork: [
+      "Responsible AI policy: what staff may and may not do with AI tools",
+      "Approved, restricted and banned uses with examples",
+      "Approval route for new tools and use cases",
+    ],
+    whatYouGet: [
+      "Data classification: rules for company data, customer data and approved tools",
+      "Human review rules for AI output",
+      "Escalation steps when something goes wrong",
+    ],
+    goodToKnow: "Advisory only: no audit or certification",
+  },
+  {
+    id: 14,
+    slug: "process-redesign",
+    tier: "run",
+    name: "Process redesign around AI",
+    size: "Project",
+    timeline: "3 to 8 weeks per workflow",
+    howWeWork: [
+      "AI-native process re-engineering: one workflow rebuilt with AI as part of it, not added on top",
+      "Removal of steps that no longer need to exist",
+      "Split of work between people, agents and systems",
+    ],
+    whatYouGet: [
+      "As-is / to-be design with human-in-the-loop: before-and-after designs with human checkpoints marked",
+      "Exception and fallback paths",
+      "Role and SOP changes, with expected effort saved",
+    ],
+    goodToKnow: "Scoped per workflow",
+  },
+  {
+    id: 20,
+    slug: "agent-use-case-specs",
+    tier: "run",
+    name: "Agent use-case specs",
+    size: "Sprint",
+    timeline: "1 to 2 weeks",
+    howWeWork: [
+      "Agent scope and autonomy boundaries: what the agent does, its inputs, outputs and limits",
+      "Tool and system access, with permissions",
+      "Handoff rules for when a person takes over",
+    ],
+    whatYouGet: [
+      "Agent requirements document: a PRD-style spec that any engineering team can build from",
+      "Acceptance criteria and sample interactions",
+      "Architecture note: single agent or multi-agent, and why",
+    ],
+    goodToKnow: "The build itself is not included",
+  },
+  {
+    id: 26,
+    slug: "agent-evaluation-design",
+    tier: "run",
+    name: "Agent evaluation design",
+    size: "Sprint",
+    timeline: "1 to 2 weeks",
+    howWeWork: [
+      "Evaluation framework: test cases and quality bars set before launch",
+      "Measures for accuracy, task completion, speed and cost",
+      "Scoring rubric for human reviewers",
+    ],
+    whatYouGet: [
+      "Adversarial and guardrail testing: normal tasks, edge cases and things the agent must refuse",
+      "Prompt-injection and data-leak scenarios",
+      "Regression set to rerun after every change",
+    ],
+    goodToKnow: "You get an evaluation set and clear pass criteria",
+  },
+  {
+    id: 63,
+    slug: "ai-literacy-workshops",
+    tier: "run",
+    name: "AI literacy workshops",
+    size: "Sprint",
+    timeline: "Half-day session, plus 1 week to prepare",
+    howWeWork: [
+      "Role-based enablement: hands-on sessions built around the team's own tasks",
+      "Short pre-session survey to set the level",
+      "Practice on approved tools with safe data",
+    ],
+    whatYouGet: [
+      "Output verification: where AI helps, where it fails and how to check output",
+      "Prompting patterns for everyday work",
+      "Do and don't guide for company and customer data",
+    ],
+    goodToKnow: "Half-day format for up to 15 people, with materials",
+  },
+  {
+    id: 69,
+    slug: "technical-product-owner",
+    tier: "run",
+    name: "Technical product owner as a service",
+    size: "Project to Ongoing",
+    timeline: "Ongoing, monthly",
+    howWeWork: [
+      "Fractional product ownership: a named Argus Lane product owner for your AI product, part-time",
+      "Sprint planning, reviews and stakeholder updates",
+      "Coordination with your engineers, vendors and partners",
+    ],
+    whatYouGet: [
+      "Backlog and decision governance: backlog, priorities and decisions owned",
+      "Decision log and roadmap kept current",
+      "Release readiness and KPI reviews",
+    ],
+    goodToKnow: "Your team or partner does the engineering",
+  },
+  {
+    id: 30,
+    slug: "rules-decision-logic",
+    tier: "atlas",
+    name: "Rules, decision logic and exceptions",
+    size: "Project",
+    timeline: "3 to 8 weeks",
+    howWeWork: [
+      "Tacit knowledge capture: how decisions are really made, including edge cases",
+      "Workshops with the people who make the calls",
+      "Review of past exceptions, escalations and SOPs",
+    ],
+    whatYouGet: [
+      "Decision tables and business rules: documented rules and decision trees that you own",
+      "Exception catalogue with owners",
+      "Version history so rule changes are traceable",
+    ],
+    goodToKnow: "Gives AI tools and agents a reliable source to work from",
+  },
+  {
+    id: 74,
+    slug: "advisory-retainer",
+    tier: "retainer",
+    name: "Advisory retainer",
+    size: "Ongoing",
+    timeline: "Monthly, quarterly or annual",
+    howWeWork: [
+      "Advisory cadence: set hours each month and a standing call",
+      "Priorities agreed for each month",
+      "Async support between calls",
+    ],
+    whatYouGet: [
+      "Decision support and vendor due diligence: help with AI questions, decisions and vendor claims",
+      "Second opinion on proposals and quotes",
+      "Short briefing on model and tool changes that matter",
+    ],
+    goodToKnow: "Available monthly, quarterly or annually",
+  },
+];
+
+/* ------------------------------ Packages ------------------------------ */
+
+export type Pkg = {
+  name: string;
+  covers: string;
+  timeline: string;
+};
+
+export const packageGroups: { title: string; blurb: string; items: Pkg[] }[] = [
+  {
+    title: "Advisory packages",
+    blurb: "Bundled services for each stage of the journey.",
+    items: [
+      { name: "Map", covers: "Services 1, 2, short version of 4", timeline: "2 to 3 weeks" },
+      { name: "Route", covers: "Services 4, 9, 11, 49", timeline: "4 to 8 weeks" },
+      { name: "Run", covers: "Services 14, 20, 26, 63, 69; one workflow", timeline: "8 to 14 weeks per workflow" },
     ],
   },
   {
-    slug: "generative-ai",
-    icon: "spark",
-    title: "Generative AI & LLM Solutions",
-    description:
-      "Custom assistants, copilots and knowledge search grounded in your own data.",
-    points: ["RAG & enterprise search", "Custom copilots", "Content automation"],
-    overview:
-      "We design and build generative AI applications that use large language models safely on top of your own knowledge, documents and systems, with accuracy, security and cost built in from the start.",
-    deliverables: [
-      "Retrieval-augmented generation (RAG) over your content",
-      "Internal copilots and customer-facing assistants",
-      "Document drafting, summarisation and extraction",
-      "Evaluation suites to measure answer quality",
-    ],
-    outcomes: [
-      "Faster access to company knowledge",
-      "Less time on repetitive writing and research",
-      "Better, more consistent customer responses",
+    title: "Atlas",
+    blurb: "Design the standard, build it, then run it your way or ours.",
+    items: [
+      { name: "Atlas: design", covers: "Knowledge and control standard for your enterprise; services 28 to 31, 34 to 36", timeline: "4 to 8 weeks" },
+      { name: "Atlas: build", covers: "Your company's own Atlas, delivered with your team or a partner", timeline: "6 to 12 weeks" },
+      { name: "Client-owned (monthly)", covers: "Built in their environment; we maintain it", timeline: "Ongoing" },
+      { name: "Argus Lane Knowledge Centre (monthly)", covers: "Managed by us, with our rulesets, governance and monitoring", timeline: "Ongoing" },
     ],
   },
   {
-    slug: "ai-agents",
-    icon: "agent",
-    title: "AI Agents & Automation",
-    description:
-      "Autonomous agents that handle multi-step workflows across your tools and systems.",
-    points: ["Workflow agents", "Tool & API integration", "Human-in-the-loop design"],
-    overview:
-      "AI agents can plan, use tools and complete multi-step tasks. We identify workflows where agents add value, connect them to your systems through secure APIs, and design the right checkpoints for human review.",
-    deliverables: [
-      "Workflow analysis and agent design",
-      "Integrations with CRMs, ERPs, ticketing and more",
-      "Guardrails, permissions and audit logging",
-      "Human-in-the-loop review and escalation",
-    ],
-    outcomes: [
-      "Hours of manual work automated each week",
-      "Faster turnaround on routine processes",
-      "Teams focused on higher-value work",
+    title: "Retainers",
+    blurb: "Monthly advisory at three levels of involvement.",
+    items: [
+      { name: "Retainer: Essential (monthly)", covers: "6 hours, async support", timeline: "Monthly" },
+      { name: "Retainer: Growth (monthly)", covers: "15 hours, monthly review", timeline: "Monthly" },
+      { name: "Retainer: Partner (monthly)", covers: "Embedded, roadmap and governance", timeline: "Monthly" },
     ],
   },
   {
-    slug: "machine-learning",
-    icon: "chart",
-    title: "Machine Learning & Analytics",
-    description:
-      "Predictive models that forecast demand, flag risk and personalise customer experiences.",
-    points: ["Forecasting", "Classification & scoring", "Recommendation systems"],
-    overview:
-      "We build machine learning models that turn your historical data into predictions you can act on, from demand forecasts and churn scores to fraud detection and personalised recommendations.",
-    deliverables: [
-      "Data exploration and feature engineering",
-      "Custom predictive and classification models",
-      "Recommendation and personalisation engines",
-      "Dashboards that put predictions in front of decision makers",
+    title: "Argus Agents",
+    blurb: "From prototype to a multi-agent system.",
+    items: [
+      { name: "Agent prototype", covers: "Any Argus Agent", timeline: "2 to 4 weeks" },
+      { name: "Agent in production", covers: "Single agent", timeline: "6 to 12 weeks" },
+      { name: "Fleet", covers: "Multi-agent system", timeline: "12 to 20 weeks" },
     ],
-    outcomes: [
-      "Better planning and forecasting",
-      "Earlier detection of risk and churn",
-      "More relevant customer experiences",
+  },
+];
+
+/* ------------------------------ Argus Agents ------------------------------ */
+
+export const agents: {
+  slug: string;
+  name: string;
+  kind: string;
+  does: string;
+  icon: IconName;
+}[] = [
+  { slug: "guide", name: "Guide", kind: "Knowledge assistant", does: "Answers staff questions from company documents", icon: "spark" },
+  { slug: "scribe", name: "Scribe", kind: "Document agent", does: "Reads, extracts and checks forms and contracts", icon: "cap" },
+  { slug: "navigator", name: "Navigator", kind: "Workflow agent", does: "Completes multi-step tasks with approvals", icon: "agent" },
+  { slug: "concierge", name: "Concierge", kind: "Customer support agent", does: "Handles queries and escalates to people", icon: "shield" },
+  { slug: "lookout", name: "Lookout", kind: "Reporting agent", does: "Pulls data and drafts summaries", icon: "chart" },
+  { slug: "fleet", name: "Fleet", kind: "Multi-agent system", does: "Coordinates several agents for enterprises", icon: "pipeline" },
+];
+
+/* ------------------------------ Atlas ------------------------------ */
+
+export type AtlasLayer = "Knowledge" | "Control" | "Intelligence" | "Action";
+
+export const atlasLayers: { name: AtlasLayer; description: string; optional: boolean }[] = [
+  { name: "Knowledge", description: "Cleaned, structured company knowledge with connectors and source-linked answers.", optional: false },
+  { name: "Control", description: "Permissions, guardrails, audit trail and evaluation before and after launch.", optional: false },
+  { name: "Intelligence", description: "A knowledge graph with freshness and conflict checks, added as needed.", optional: true },
+  { name: "Action", description: "Workflows, reusable skills and Argus Agents connected to Atlas, added as needed.", optional: true },
+];
+
+export type AtlasItem = { item: string; layer: AtlasLayer | "All"; whenNeeded: "Standard" | "As needed" };
+
+/** Client-facing deliverables only. Internal preparation items are not listed here. */
+export const atlasStages: { stage: string; items: AtlasItem[] }[] = [
+  {
+    stage: "Prepare once",
+    items: [
+      { item: "Atlas service one-pager and pitch deck", layer: "All", whenNeeded: "Standard" },
+      { item: "Proposal and statement of work template", layer: "All", whenNeeded: "Standard" },
+      { item: "Contract terms: data ownership, our tooling, confidentiality, liability", layer: "Control", whenNeeded: "Standard" },
     ],
   },
   {
-    slug: "computer-vision",
-    icon: "eye",
-    title: "Computer Vision",
-    description:
-      "Turn images and video into structured insight for inspection, monitoring and documents.",
-    points: ["Visual inspection", "Document intelligence", "Video analytics"],
-    overview:
-      "We apply computer vision to automate visual tasks: spotting defects on a production line, reading and extracting data from documents, or monitoring video feeds for events that matter.",
-    deliverables: [
-      "Image and video data strategy",
-      "Detection, classification and segmentation models",
-      "Document OCR and data extraction pipelines",
-      "Edge or cloud deployment",
-    ],
-    outcomes: [
-      "Consistent, automated visual checks",
-      "Less manual data entry",
-      "Real-time awareness from camera feeds",
+    stage: "Discover",
+    items: [
+      { item: "Scope note: departments, use cases and success measures", layer: "All", whenNeeded: "Standard" },
+      { item: "Stakeholder map and knowledge owners", layer: "Control", whenNeeded: "Standard" },
+      { item: "Source inventory: documents, systems and people", layer: "Knowledge", whenNeeded: "Standard" },
+      { item: "Knowledge quality review: gaps, duplicates, outdated and conflicting content", layer: "Knowledge", whenNeeded: "Standard" },
+      { item: "Data classification and sensitive data register", layer: "Control", whenNeeded: "Standard" },
     ],
   },
   {
-    slug: "data-engineering-mlops",
-    icon: "pipeline",
-    title: "Data Engineering & MLOps",
-    description:
-      "Reliable data foundations and production pipelines that keep models accurate over time.",
-    points: ["Data pipelines", "Model deployment", "Monitoring & retraining"],
-    overview:
-      "AI is only as good as the data and infrastructure behind it. We build clean, governed data pipelines and the MLOps tooling to deploy, monitor and retrain models reliably in production.",
-    deliverables: [
-      "Data pipelines, warehouses and lakehouses",
-      "CI/CD for machine learning models",
-      "Model monitoring, drift detection and alerting",
-      "Cost and performance optimisation",
-    ],
-    outcomes: [
-      "Trustworthy, well-organised data",
-      "Models that stay accurate after launch",
-      "Faster, safer releases",
+    stage: "Design",
+    items: [
+      { item: "Company glossary", layer: "Knowledge", whenNeeded: "Standard" },
+      { item: "Business rules, decision tables and exception catalogue", layer: "Knowledge", whenNeeded: "Standard" },
+      { item: "Knowledge base structure and tagging scheme", layer: "Knowledge", whenNeeded: "Standard" },
+      { item: "Access and permission matrix", layer: "Control", whenNeeded: "Standard" },
+      { item: "Ownership and update process", layer: "Control", whenNeeded: "Standard" },
+      { item: "Guardrail rulebook", layer: "Control", whenNeeded: "Standard" },
+      { item: "Solution architecture and hosting choice (client-owned or Knowledge Centre)", layer: "All", whenNeeded: "Standard" },
+      { item: "Knowledge graph model", layer: "Intelligence", whenNeeded: "As needed" },
     ],
   },
   {
-    slug: "responsible-ai",
-    icon: "shield",
-    title: "Responsible AI & Governance",
-    description:
-      "Policies, evaluations and guardrails so your AI is safe, compliant and trustworthy.",
-    points: ["Risk & bias audits", "Model evaluation", "AI policy frameworks"],
-    overview:
-      "We help you adopt AI responsibly, with clear policies, risk assessments and technical guardrails that meet regulatory expectations and earn the trust of customers and employees.",
-    deliverables: [
-      "AI policy and acceptable-use frameworks",
-      "Risk, bias and fairness assessments",
-      "Model evaluation and red-teaming",
-      "Regulatory readiness support",
-    ],
-    outcomes: [
-      "Reduced legal and reputational risk",
-      "Confidence to scale AI across the business",
-      "Transparent, explainable AI systems",
+    stage: "Build",
+    items: [
+      { item: "Cleaned and structured knowledge base", layer: "Knowledge", whenNeeded: "Standard" },
+      { item: "Downloadable knowledge base export", layer: "Knowledge", whenNeeded: "Standard" },
+      { item: "Connectors to client systems", layer: "Knowledge", whenNeeded: "Standard" },
+      { item: "Retrieval setup with source links in answers", layer: "Knowledge", whenNeeded: "Standard" },
+      { item: "Permissions, guardrails and audit trail switched on", layer: "Control", whenNeeded: "Standard" },
+      { item: "Knowledge graph", layer: "Intelligence", whenNeeded: "As needed" },
+      { item: "Freshness and conflict checks", layer: "Intelligence", whenNeeded: "As needed" },
+      { item: "Workflows and reusable skills", layer: "Action", whenNeeded: "As needed" },
+      { item: "Argus Agents connected to Atlas", layer: "Action", whenNeeded: "As needed" },
     ],
   },
   {
-    slug: "ai-training",
-    icon: "cap",
-    title: "AI Training & Enablement",
-    description:
-      "Upskill leaders and teams so AI adoption sticks long after the project ends.",
-    points: ["Executive workshops", "Team bootcamps", "Prompting best practices"],
-    overview:
-      "Lasting AI adoption depends on people. We run hands-on training for executives, technical teams and everyday users, tailored to your tools, your data and your use cases.",
-    deliverables: [
-      "Executive AI briefings and strategy workshops",
-      "Hands-on bootcamps for technical teams",
-      "Practical AI and prompting training for all staff",
-      "Internal playbooks and champion programmes",
-    ],
-    outcomes: [
-      "A confident, AI-literate workforce",
-      "Higher adoption of new AI tools",
-      "Less reliance on outside help over time",
+    stage: "Launch",
+    items: [
+      { item: "Evaluation report: accuracy, refusals and data leak tests", layer: "Control", whenNeeded: "Standard" },
+      { item: "User acceptance sign-off", layer: "All", whenNeeded: "Standard" },
+      { item: "User guide and admin guide", layer: "All", whenNeeded: "Standard" },
+      { item: "Training sessions for users and knowledge owners", layer: "All", whenNeeded: "Standard" },
+      { item: "Handover pack and runbook", layer: "All", whenNeeded: "Standard" },
     ],
   },
+  {
+    stage: "Run",
+    items: [
+      { item: "Support and response time agreement", layer: "All", whenNeeded: "Standard" },
+      { item: "Monthly content and rule updates", layer: "Knowledge", whenNeeded: "Standard" },
+      { item: "Monitoring and incident log", layer: "Control", whenNeeded: "Standard" },
+      { item: "Re-run evaluations after every major change", layer: "Control", whenNeeded: "Standard" },
+      { item: "Quarterly governance review and usage report", layer: "Control", whenNeeded: "Standard" },
+    ],
+  },
+];
+
+/* ------------------------------ Home / about copy ------------------------------ */
+
+export const capabilityTicker = [
+  "Map",
+  "Route",
+  "Run",
+  "Atlas",
+  "Argus Agents",
+  "Retainers",
+  "Vendor neutral",
+  "Evaluated before launch",
 ];
 
 export const processSteps = [
-  {
-    title: "Discover",
-    description:
-      "We learn your goals, data and constraints, and identify the highest-impact AI opportunities.",
-    activities: [
-      "Stakeholder interviews and workshops",
-      "Data and systems audit",
-      "Use-case identification and prioritisation",
-    ],
-  },
-  {
-    title: "Design",
-    description:
-      "We define the solution architecture, success metrics and a clear, phased delivery plan.",
-    activities: [
-      "Solution architecture and model selection",
-      "Success metrics and evaluation plan",
-      "Security, privacy and risk review",
-    ],
-  },
-  {
-    title: "Build",
-    description:
-      "We prototype fast, validate with real users and iterate to a production-grade system.",
-    activities: [
-      "Rapid prototype or proof of concept",
-      "User testing and iteration",
-      "Production engineering and integration",
-    ],
-  },
-  {
-    title: "Scale",
-    description:
-      "We deploy, monitor and hand over, with training so your team owns the outcome.",
-    activities: [
-      "Deployment and monitoring",
-      "Documentation and knowledge transfer",
-      "Team training and ongoing optimisation",
-    ],
-  },
-];
-
-export const engagementModels = [
-  {
-    title: "Advisory",
-    description:
-      "Strategic guidance, assessments and workshops to shape your AI direction and decisions.",
-    bestFor: "Leaders defining an AI strategy",
-  },
-  {
-    title: "Project delivery",
-    description:
-      "A dedicated team that takes a defined AI solution from idea through to production.",
-    bestFor: "A specific use case ready to build",
-  },
-  {
-    title: "Ongoing partnership",
-    description:
-      "Continuous support to expand, optimise and govern your AI portfolio over time.",
-    bestFor: "Organisations scaling AI across teams",
-  },
+  { title: "Map", description: "Find where AI fits with an opportunity scan, workflow mapping and use-case scoring." },
+  { title: "Route", description: "Decide the path with feasibility, pilot design, vendor selection and an AI policy." },
+  { title: "Run", description: "Redesign work around AI, spec and evaluate agents, and train your teams." },
+  { title: "Atlas", description: "Capture the rules and knowledge AI relies on, in a form you own and can export." },
 ];
 
 export const differentiators = [
   {
-    title: "Outcome first",
-    description:
-      "Every engagement starts with a measurable business goal, not a technology looking for a problem.",
-  },
-  {
     title: "Vendor neutral",
-    description:
-      "We pick the right models and platforms for your needs, with no lock-in to any single provider.",
+    description: "Tools, models and vendors are compared against your needs, budget and existing systems.",
   },
   {
-    title: "Secure by design",
-    description:
-      "Privacy, security and compliance are built into every solution from day one.",
+    title: "Honest about fit",
+    description: "Use-case scoring gives a go, wait or no-go call, and says where AI should not be used.",
   },
   {
-    title: "Built to hand over",
-    description:
-      "Clean documentation and team enablement mean you are never dependent on us to run what we build.",
+    title: "You own the output",
+    description: "Decision tables, business rules and the knowledge base export are yours to keep.",
+  },
+  {
+    title: "Tested before launch",
+    description: "Evaluations cover accuracy, refusals and data leaks, and re-run after every major change.",
   },
 ];
 
 export const principles = [
   {
-    title: "Clarity over complexity",
-    description:
-      "We explain AI in plain language and recommend the simplest solution that solves the problem.",
+    title: "Decide before you build",
+    description: "Success, stop and go criteria are set before pilot work starts.",
   },
   {
-    title: "Evidence over opinion",
-    description:
-      "We prototype early and measure results, so decisions are based on data rather than assumptions.",
+    title: "Control by design",
+    description: "Permissions, guardrails and an audit trail are switched on at build, not added later.",
   },
   {
-    title: "Partnership over dependency",
-    description:
-      "We build capability inside your team so the value of AI keeps growing after we step back.",
-  },
-];
-
-export const industries = [
-  {
-    name: "Financial Services",
-    description: "Smarter risk decisions, faster operations and better client service.",
-    useCases: ["Fraud and anomaly detection", "Credit and risk scoring", "Automated document review"],
-  },
-  {
-    name: "Healthcare",
-    description: "Support clinicians and staff while protecting patient data.",
-    useCases: ["Clinical documentation assistants", "Patient triage and scheduling", "Medical image analysis"],
-  },
-  {
-    name: "Retail & E-commerce",
-    description: "Personal experiences and leaner operations from store to screen.",
-    useCases: ["Product recommendations", "Demand forecasting", "AI shopping assistants"],
-  },
-  {
-    name: "Manufacturing",
-    description: "Higher quality and less downtime on the production floor.",
-    useCases: ["Visual defect inspection", "Predictive maintenance", "Supply chain optimisation"],
-  },
-  {
-    name: "Logistics",
-    description: "Better visibility and efficiency across every route and warehouse.",
-    useCases: ["Route optimisation", "Delivery time prediction", "Automated shipment documents"],
-  },
-  {
-    name: "Education",
-    description: "Personalised learning and lighter admin for educators.",
-    useCases: ["AI tutors and study assistants", "Automated grading support", "Student success analytics"],
-  },
-  {
-    name: "Real Estate",
-    description: "Faster deals and smarter portfolio decisions.",
-    useCases: ["Property valuation models", "Lease and contract analysis", "Lead qualification agents"],
-  },
-  {
-    name: "SaaS & Technology",
-    description: "Ship AI features your customers love, faster.",
-    useCases: ["In-product AI copilots", "Support automation", "Usage and churn prediction"],
+    title: "People stay in the loop",
+    description: "Agents get handoff rules, approvals and human review rules for their output.",
   },
 ];
 
 export const faqs = [
   {
-    q: "We are new to AI. Where should we start?",
-    a: "Most clients start with a short strategy and readiness engagement. It identifies your highest-value opportunities and gives you a clear, prioritised plan before you commit to building anything.",
+    q: "Where should we start?",
+    a: "Map is the first tier: an AI opportunity scan, use-case scoring and a short version of the feasibility report, over 2 to 3 weeks.",
   },
   {
-    q: "Which AI models and platforms do you work with?",
-    a: "We are vendor neutral. We work across the leading commercial and open-source models and the major cloud platforms, and recommend whatever best fits your needs, budget and data requirements.",
+    q: "Can we stop after the feasibility report?",
+    a: "Yes. The feasibility report stands on its own, with a recommendation memo for leadership sign-off.",
   },
   {
-    q: "How do you keep our data secure?",
-    a: "Security and privacy are part of every design. We follow least-privilege access, can deploy within your own cloud environment, and agree data handling terms with you before work begins.",
+    q: "Do you build the agents?",
+    a: "Agent use-case specs do not include the build. Agent prototype, Agent in production and Fleet packages cover delivery.",
   },
   {
-    q: "How long does a typical project take?",
-    a: "It depends on scope. During discovery we agree a phased plan with clear milestones, so you see working results early rather than waiting until the end.",
-  },
-  {
-    q: "Will our team be able to maintain what you build?",
-    a: "Yes. Every engagement includes documentation and knowledge transfer, and we can provide training so your team can run and improve the solution independently.",
+    q: "Where does Atlas run?",
+    a: "Client-owned, built in your environment and maintained by us, or in the Argus Lane Knowledge Centre, managed by us.",
   },
 ];
