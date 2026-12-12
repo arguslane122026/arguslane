@@ -8,7 +8,7 @@ import { areaSlug, serviceGroups } from "@/lib/content";
 export const metadata: Metadata = {
   title: "What we do",
   description:
-    "How ArgusLane helps: deciding where AI pays off, rebuilding work with AI inside, and making it last.",
+    "How ArgusLane helps companies of every size find where AI fits, put it to work and govern it as it grows.",
 };
 
 const arrow = (
@@ -22,7 +22,7 @@ export default function WhatWeDoPage() {
     <>
       <PageHeader
         title="what we do."
-        description="We help enterprises decide where AI pays off, rebuild work with AI inside, and keep it running well."
+        description="We help companies of every size adopt AI the right way, run it on the tools they already have, and govern it as it grows."
       />
 
       <div className="bg-background pb-24 sm:pb-32">
@@ -43,15 +43,7 @@ export default function WhatWeDoPage() {
                       <span className="h-0.5 w-10 bg-accent" aria-hidden="true" />
                       <h3 className="font-display mt-6 text-2xl text-ink">{a.title}</h3>
                       <p className="mt-4 text-sm leading-relaxed text-muted">{a.problem}</p>
-                      <p className="mt-3 text-sm leading-relaxed text-ink">{a.fix}</p>
-                      <ul className="mt-6 flex-1 space-y-2.5 border-t border-line pt-5">
-                        {a.outcomes.map((o) => (
-                          <li key={o} className="flex gap-3 text-sm leading-relaxed text-ink/85">
-                            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                            {o}
-                          </li>
-                        ))}
-                      </ul>
+                      <p className="mt-3 flex-1 text-sm leading-relaxed text-ink">{a.fix}</p>
                       <Link
                         href="/contact"
                         className="group mt-8 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-accent"

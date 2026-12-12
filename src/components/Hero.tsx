@@ -17,8 +17,8 @@ export default function Hero() {
         </p> */}
 
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-          We reshape the workflows your teams run every day and tailor applied
-          AI to the way your enterprise operates.
+          Turn AI ambition into work that runs, with a partner that maps the
+          path, proves the value and keeps your people in control.
         </p>
 
         <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">

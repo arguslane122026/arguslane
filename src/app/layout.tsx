@@ -46,9 +46,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${montserrat.variable} h-full antialiased [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
     >
       <body className="min-h-full flex flex-col">
-        {/* Apply the saved theme before first paint so there is no flash */}
+        {/* Light theme only while the toggle is hidden. To restore saved themes, use:
+            localStorage.getItem('theme')==='dark'?'dark':'light' */}
         <Script id="theme-init" strategy="beforeInteractive">
-          {"try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='dark'?'dark':'light'}catch(e){}"}
+          {"try{document.documentElement.dataset.theme='light'}catch(e){}"}
         </Script>
         <Navbar />
         <main className="flex-1">{children}</main>

@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import SectionHeading from "@/components/SectionHeading";
 import CtaBanner from "@/components/CtaBanner";
-import { differentiators, principles } from "@/lib/content";
+import { differentiators, principles, roiSteps } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Who we are",
   description:
-    "At ArgusLane, we give vendor-neutral advice, honest go or no-go calls, outputs you own, and evaluation before launch.",
+    "ArgusLane helps businesses of every size put AI to work the right way, and keep it working.",
 };
 
 export default function WhoWeArePage() {
@@ -15,22 +15,23 @@ export default function WhoWeArePage() {
     <>
       <PageHeader
         title="A partner that sees the whole picture."
-        description="We scope, score, pilot and evaluate AI work, and capture the knowledge it relies on."
+        description="We help businesses of every size put AI to work the right way, and keep it working."
       />
 
       <section className="bg-background py-16 sm:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
           <div>
-            <SectionHeading center={false} title="Inspired by Argus, the all-seeing guardian" />
+            <SectionHeading center={false} title="Our story" />
             <div className="mt-6 space-y-4 leading-relaxed text-muted sm:text-lg">
               <p>
                 In Greek myth, Argus was a watchful giant with a hundred eyes who
-                never missed a detail. That is the spirit we bring to every
-                engagement.
+                never missed a detail. We took his name for what enterprises
+                need from AI: full sight, and someone trustworthy at the gate.
               </p>
               <p>
-                We look at value, risk and data readiness together, so every use
-                case gets a clear go, wait or no-go call.
+                Today, every company is being told to use AI. Few are shown how.
+                We sit beside your teams, find where AI makes a real difference,
+                and make sure it is used safely and well.
               </p>
             </div>
           </div>
@@ -46,9 +47,35 @@ export default function WhoWeArePage() {
         </div>
       </section>
 
+      {/* How we drive ROI */}
+      <section className="border-t border-line bg-surface py-16 sm:py-24">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionHeading
+              center={false}
+              title="AI that earns its place"
+              description="Adopting AI is easy. Getting real value from it is not. We make sure every step moves your business forward."
+            />
+          </div>
+          <ol className="border-t border-line lg:col-span-7">
+            {roiSteps.map((r, i) => (
+              <li key={r.label} className="flex gap-6 border-b border-line py-6">
+                <span className="pt-1 text-xs font-semibold tracking-[0.16em] text-accent">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <p className="text-base leading-relaxed text-ink">
+                  <span className="font-semibold">{r.label}</span>
+                  <span className="text-muted"> – {r.text}</span>
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       <section className="bg-background py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <SectionHeading title="What you can count on" />
+          <SectionHeading title="Our advantage" />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {differentiators.map((d, i) => (
               <div key={d.title} className="rounded-sm border border-line bg-background p-7">
@@ -65,7 +92,7 @@ export default function WhoWeArePage() {
 
       <section className="bg-background py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <SectionHeading title="How we think about AI" />
+          <SectionHeading title="Our approach" />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {principles.map((p) => (
               <div key={p.title} className="rounded-sm bg-primary-light p-8">
@@ -77,7 +104,10 @@ export default function WhoWeArePage() {
         </div>
       </section>
 
-      <CtaBanner title="let's find where AI fits." />
+      <CtaBanner
+        title="let's find where AI fits."
+        description="Every business is different. Tell us about yours and we will show you what AI can do for it."
+      />
     </>
   );
 }

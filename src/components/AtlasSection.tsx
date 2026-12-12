@@ -1,4 +1,5 @@
 import OutlineButton from "./OutlineButton";
+import ArgusName from "./ArgusName";
 import Reveal from "./Reveal";
 import { atlasLayers, atlasStages } from "@/lib/content";
 
@@ -23,11 +24,11 @@ export default function AtlasSection() {
       <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-2">
         <Reveal>
           <h2 className="font-display text-4xl leading-[1.05] text-ink sm:text-5xl lg:text-6xl">
-            your company&apos;s knowledge, under your control.
+            <ArgusName suffix="Atlas" />
           </h2>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            ArgusAtlas is the knowledge and control layer that AI tools and
-            agents work from. Hosted in your environment, or managed by us.
+            Give AI tools and agents one trusted source of company knowledge,
+            with the controls to govern it. Hosted by you, or managed by us.
           </p>
 
           <dl className="mt-10 grid max-w-md grid-cols-3 gap-6 border-t border-line pt-6">

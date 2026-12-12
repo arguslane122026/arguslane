@@ -496,35 +496,35 @@ export const processSteps = [
 
 export const differentiators = [
   {
-    title: "Vendor neutral",
-    description: "Tools, models and vendors are compared against your needs, budget and existing systems.",
+    title: "Independent",
+    description: "Our advice is shaped by your needs, not by any vendor.",
   },
   {
-    title: "Honest about fit",
-    description: "Use-case scoring gives a go, wait or no-go call, and says where AI should not be used.",
+    title: "Honest",
+    description: "We tell you where AI helps, and where it does not.",
   },
   {
-    title: "You own the output",
-    description: "Decision tables, business rules and the knowledge base export are yours to keep.",
+    title: "Yours to keep",
+    description: "What we build with you stays with you.",
   },
   {
-    title: "Tested before launch",
-    description: "Evaluations cover accuracy, refusals and data leaks, and re-run after every major change.",
+    title: "Built to last",
+    description: "We test before launch and keep checking long after it.",
   },
 ];
 
 export const principles = [
   {
-    title: "Decide before you build",
-    description: "Success, stop and go criteria are set before pilot work starts.",
+    title: "Evidence first",
+    description: "Decisions are made on what the data shows, not on hype.",
   },
   {
     title: "Control by design",
-    description: "Permissions, guardrails and an audit trail are switched on at build, not added later.",
+    description: "Safeguards are part of the build from day one, not added later.",
   },
   {
-    title: "People stay in the loop",
-    description: "Agents get handoff rules, approvals and human review rules for their output.",
+    title: "People in the loop",
+    description: "AI supports your people. It does not replace their judgement.",
   },
 ];
 
@@ -552,79 +552,69 @@ export type ServiceArea = {
   title: string;
   problem: string;
   fix: string;
-  outcomes: string[];
 };
 
 export const serviceGroups: { title: string; intro: string; areas: ServiceArea[] }[] = [
   {
-    title: "Decide where AI pays off",
-    intro: "Before you spend, know what is worth building and what is not.",
+    title: "Find where AI fits",
+    intro: "Know where AI can make a real difference before you invest.",
     areas: [
       {
-        title: "AI strategy and opportunity",
-        problem: "Ideas for AI everywhere, but no clear view of where it actually helps.",
-        fix: "We study how work really flows and score every idea on value, risk and data readiness.",
-        outcomes: ["A map of where effort is lost", "A go, wait or no-go call on every idea", "Quick wins and longer-term bets"],
+        title: "AI strategy",
+        problem: "Everyone is talking about AI. Few know where it truly fits.",
+        fix: "We help you find the opportunities worth pursuing, and the ones to leave alone.",
       },
       {
-        title: "Feasibility and vendor choice",
-        problem: "Big decisions on tools and vendors made on demos and claims.",
-        fix: "We test whether it can be done, at what cost and risk, and compare options without vendor bias.",
-        outcomes: ["Build, buy or partner, compared", "Security and data residency checked", "A clear recommendation for sign-off"],
+        title: "Readiness",
+        problem: "Not every idea is ready, and not every tool is right.",
+        fix: "We test what is possible with your data, systems and budget before you commit.",
       },
       {
-        title: "Pilots that prove value",
-        problem: "Pilots that run on with no way to tell if they worked.",
-        fix: "We choose the right first use case and agree how success is judged before work starts.",
-        outcomes: ["Success and stop criteria set up front", "A baseline to measure against", "A clear scale-or-stop decision"],
+        title: "Pilots",
+        problem: "Pilots often run on without a clear answer.",
+        fix: "We design pilots that end in a confident decision to scale or stop.",
       },
     ],
   },
   {
-    title: "Rebuild work with AI inside",
-    intro: "Change how the work is done, not just the tools around it.",
+    title: "Put AI to work",
+    intro: "Bring AI into the way your business already runs.",
     areas: [
       {
-        title: "AI-native process redesign",
-        problem: "AI added on top of old processes, so little really changes.",
-        fix: "We rebuild one workflow at a time with AI built in, and remove the steps it no longer needs.",
-        outcomes: ["Work split between people, agents and systems", "Human checkpoints where they matter", "Updated roles and procedures"],
+        title: "Process redesign",
+        problem: "Adding AI to old ways of working changes very little.",
+        fix: "We reshape everyday work so AI and your people each do what they do best.",
       },
       {
-        title: "Agents you can trust",
-        problem: "Agents that act without clear limits, or are never tested properly.",
-        fix: "We define what an agent may do and when a person takes over, then test it hard before launch.",
-        outcomes: ["Clear scope, access and handoff rules", "Tests for accuracy, refusals and data leaks", "Checks you can rerun after every change"],
+        title: "AI agents",
+        problem: "Agents can save hours of work, or create new risks.",
+        fix: "We help you put agents to work inside your tools, within clear limits.",
       },
       {
-        title: "Responsible AI and policy",
-        problem: "Staff using AI tools with no shared rules on data or review.",
-        fix: "We set plain rules on what is allowed, which data can be used and when people must check the output.",
-        outcomes: ["Approved, restricted and banned uses", "Data rules for company and customer data", "Escalation steps when something goes wrong"],
+        title: "Your existing tools",
+        problem: "New tools pile up while the ones you have go underused.",
+        fix: "We help you get more from the platforms you already use before adding new ones.",
       },
     ],
   },
   {
-    title: "Make it last",
-    intro: "Keep AI accurate, owned and well run long after launch.",
+    title: "Govern and grow",
+    intro: "Keep AI safe, accurate and accountable as it scales. We govern it with you.",
     areas: [
       {
-        title: "Knowledge and decision logic",
-        problem: "The rules behind key decisions live in people's heads.",
-        fix: "We capture how decisions are really made, including the exceptions, in a form you own.",
-        outcomes: ["Documented rules and decision tables", "Exceptions with named owners", "A reliable source for AI tools and agents"],
+        title: "AI governance",
+        problem: "AI without clear rules is a risk waiting to happen.",
+        fix: "We set the policies, checks and controls, and keep them working as you grow.",
       },
       {
-        title: "People and enablement",
-        problem: "Teams unsure how to use AI well, or how to check what it produces.",
-        fix: "We run hands-on sessions built around each team's own work, on approved tools and safe data.",
-        outcomes: ["Practical habits for everyday work", "Knowing when AI fails and how to check", "Clear do's and don'ts for data"],
+        title: "Company knowledge",
+        problem: "AI is only as good as what it knows about your business.",
+        fix: "We turn your rules and know-how into a trusted source your AI can rely on.",
       },
       {
-        title: "Ongoing guidance",
-        problem: "No one owns the AI roadmap once the project team moves on.",
-        fix: "We stay alongside you, owning priorities and decisions, or as an advisor on call.",
-        outcomes: ["A named product owner for your AI work", "Second opinions on vendors and proposals", "Briefings on changes that matter"],
+        title: "Ongoing partnership",
+        problem: "AI keeps changing. Your teams need someone in their corner.",
+        fix: "We train your people and stay alongside you as AI becomes part of how you work.",
       },
     ],
   },
@@ -720,4 +710,53 @@ export const industries: Industry[] = [
     ],
     relatedAreas: ["Responsible AI and policy", "AI strategy and opportunity", "People and enablement"],
   },
+];
+
+/* ------------------------------ Why us: compared with a traditional consultancy ------------------------------
+   The ArgusLane column is backed by the launch services sheets. The left column describes
+   common patterns, not any named firm. */
+export const comparison: { topic: string; typical: string; ours: string }[] = [
+  {
+    topic: "Scope",
+    typical: "Open-ended engagements that grow over time.",
+    ours: "Defined services, each with a set size and timeline.",
+  },
+  {
+    topic: "Commitment",
+    typical: "Large programmes agreed before any value is proven.",
+    ours: "Start small and stop at any point. A feasibility report stands on its own.",
+  },
+  {
+    topic: "Advice",
+    typical: "Recommendations that can lean towards partner vendors.",
+    ours: "Vendor-neutral comparisons against your needs, budget and systems.",
+  },
+  {
+    topic: "Judgement",
+    typical: "Every AI idea treated as an opportunity.",
+    ours: "A go, wait or no-go call on each idea, and a plain view of where AI does not belong.",
+  },
+  {
+    topic: "Ownership",
+    typical: "Know-how leaves when the consultants do.",
+    ours: "Rules, decision tables and a downloadable knowledge base that you own.",
+  },
+  {
+    topic: "After launch",
+    typical: "Support ends at go-live.",
+    ours: "Training, runbooks and support, with evaluations rerun after every major change.",
+  },
+  {
+    topic: "Beyond advice",
+    typical: "Slide decks and recommendations.",
+    ours: "Atlas, a knowledge and control layer built for your company that AI tools and agents work from.",
+  },
+];
+
+/* ------------------------------ Value from AI (Who we are) ------------------------------ */
+export const roiSteps: { label: string; text: string }[] = [
+  { label: "Start where it matters", text: "We find where AI can lift your business most, and where it should not be used." },
+  { label: "Work with what you have", text: "We put AI to work inside the tools and systems your teams already rely on." },
+  { label: "Govern it for you", text: "We set the rules, checks and controls that keep AI accurate, safe and accountable." },
+  { label: "Keep the value visible", text: "We track what changes, so you always know what AI is doing for your business." },
 ];

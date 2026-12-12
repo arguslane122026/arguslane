@@ -10,8 +10,8 @@ export default function WhyUs() {
         <Reveal className="lg:sticky lg:top-28">
           <SectionHeading
             center={false}
-            title="we will tell you when the answer is no."
-            description="Use-case scoring ends in a go, wait or no-go call, with the reason. We say plainly where AI should not be used."
+            title="Our advantage"
+            description="Not every AI idea deserves a build. We score each one on value, risk and data readiness, and say plainly where AI should not be used."
           />
           <MoreLink href="/who-we-are" className="mt-10">
             Read more about us

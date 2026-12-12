@@ -2,9 +2,9 @@ import ContactForm from "./ContactForm";
 import SectionHeading from "./SectionHeading";
 
 const steps = [
-  "Share your goals and challenges",
-  "Book a discovery call with us",
-  "Receive a proposal and statement of work",
+  "Tell us your goals and constraints",
+  "Meet us for a discovery call",
+  "Get a proposal and statement of work",
 ];
 
 /**
@@ -19,8 +19,8 @@ export default function Contact({ heading = true }: { heading?: boolean }) {
           {heading ? (
             <SectionHeading
               center={false}
-              title="Let's map your AI journey"
-              description="Tell us where you are on your AI journey and we will help you pick the next step."
+              title="Connect with us"
+              description="Tell us the problem you want to solve. We will help you find the right first step."
             />
           ) : (
             <h2 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">

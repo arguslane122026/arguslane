@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
-import ThemeToggle from "./ThemeToggle";
 import OutlineButton from "./OutlineButton";
 import { navLinks } from "@/lib/content";
 
@@ -73,8 +72,9 @@ export default function Navbar() {
             })}
           </ul>
 
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
+          <div className="flex items-center gap-2 lg:hidden">
+            {/* Theme toggle hidden for now; dark theme styles are kept for later */}
+            {/* <ThemeToggle /> */}
             <button
               type="button"
               className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-ink hover:bg-ink/10 lg:hidden"

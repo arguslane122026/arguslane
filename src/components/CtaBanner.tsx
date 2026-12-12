@@ -2,8 +2,8 @@ import OutlineButton from "./OutlineButton";
 
 /** Closing call-to-action used at the bottom of inner pages. */
 export default function CtaBanner({
-  title = "decide with evidence. deploy with control.",
-  // description = "Contact us to start the conversation.",
+  title = "Let's talk.",
+  // description = "Tell us what you want AI to do for your business. We will help you find where to start.",
 }: {
   title?: string;
   description?: string;

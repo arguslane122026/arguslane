@@ -12,8 +12,8 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
-        title="Let's map your AI journey."
-        description="Tell us where you are on your AI journey and we will arrange a discovery call."
+        title="Connect with us."
+        description="Tell us the problem you want to solve and we will set up a discovery call."
       />
 
       <Contact heading={false} />
