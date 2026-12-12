@@ -11,9 +11,12 @@ export default function Hero() {
   return (
     <section
       id="top"
+      data-glow-area
       className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-surface"
     >
-      <LoopVideo src="/video/hero-section.mp4" />
+      <div data-scroll-zoom className="absolute inset-0">
+        <LoopVideo src="/video/hero-section.mp4" />
+      </div>
 
       {/* Light overlays keep dark text readable while the video shows through */}
       <div className="absolute inset-0 bg-white/45" aria-hidden="true" />
@@ -29,10 +32,15 @@ export default function Hero() {
         className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent"
         aria-hidden="true"
       />
+      <div
+        data-glow
+        className="bg-gradient-to-br from-accent/25 to-primary/20"
+        aria-hidden="true"
+      />
 
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-20 pt-28 sm:px-8 md:pb-32 lg:pt-32">
-        <div className="max-w-3xl">
-          <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-7xl">
+        <div data-hero-content className="max-w-3xl">
+          <h1 data-enter className="text-4xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-7xl">
             See further with{" "}
             <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
               intelligent AI
@@ -40,28 +48,39 @@ export default function Hero() {
             built for your business.
           </h1>
 
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink/75 sm:text-lg lg:text-xl">
+          <p
+            data-enter
+            style={{ "--enter-i": 1 } as React.CSSProperties}
+            className="mt-6 max-w-2xl text-base leading-relaxed text-ink/75 sm:text-lg lg:text-xl">
             Argus Lane helps organisations plan, build and scale AI solutions
             that deliver measurable results, from generative AI and autonomous
             agents to machine learning and data platforms.
           </p>
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4">
+          <div
+            data-enter
+            style={{ "--enter-i": 2 } as React.CSSProperties}
+            className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary/25 transition hover:bg-primary-dark"
+              data-magnetic
+              className="inline-flex items-center justify-center rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary/25 transition-[color,background-color,border-color,box-shadow] duration-300 hover:bg-primary-dark hover:shadow-xl hover:shadow-primary/30"
             >
               Start your AI journey
             </Link>
             <Link
               href="/services"
-              className="inline-flex items-center justify-center rounded-full border border-primary/30 bg-white/70 px-7 py-3.5 text-base font-semibold text-primary backdrop-blur transition hover:border-primary hover:bg-white"
+              data-magnetic
+              className="inline-flex items-center justify-center rounded-full border border-primary/30 bg-white/70 px-7 py-3.5 text-base font-semibold text-primary backdrop-blur transition-[color,background-color,border-color,box-shadow] duration-300 hover:border-primary hover:bg-white"
             >
               Explore services
             </Link>
           </div>
 
-          <ul className="mt-12 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-ink/75">
+          <ul
+            data-enter
+            style={{ "--enter-i": 3 } as React.CSSProperties}
+            className="mt-12 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-ink/75">
             {highlights.map((h) => (
               <li key={h} className="flex items-center gap-2">
                 <svg viewBox="0 0 20 20" className="h-4 w-4 text-accent" fill="currentColor" aria-hidden="true">

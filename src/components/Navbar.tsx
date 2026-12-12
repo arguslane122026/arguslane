@@ -80,7 +80,8 @@ export default function Navbar() {
 
         <Link
           href="/contact"
-          className="hidden rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary/20 transition hover:bg-primary-dark lg:inline-block"
+          data-magnetic
+          className="hidden rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary/20 transition-[color,background-color,border-color,box-shadow] duration-300 hover:bg-primary-dark lg:inline-block"
         >
           Book a consultation
         </Link>

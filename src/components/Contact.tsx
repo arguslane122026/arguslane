@@ -32,7 +32,7 @@ export default function Contact({ heading = true }: { heading?: boolean }) {
               What happens next
             </h2>
           )}
-          <ol className="mt-8 space-y-4">
+          <ol data-reveal-group data-stagger="0.12" className="mt-8 space-y-4">
             {steps.map((s, i) => (
               <li key={s} className="flex items-start gap-4 text-ink/85">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-light text-sm font-semibold text-primary ring-1 ring-primary/20">
@@ -43,7 +43,7 @@ export default function Contact({ heading = true }: { heading?: boolean }) {
             ))}
           </ol>
         </div>
-        <div className="lg:col-span-3">
+        <div data-reveal data-reveal-delay="0.1" className="lg:col-span-3">
           <ContactForm />
         </div>
       </div>

@@ -14,10 +14,11 @@ export default function Process() {
 
         <div className="relative mt-14">
           <div
+            data-scrub-line="x"
             className="absolute left-0 right-0 top-7 hidden h-0.5 bg-gradient-to-r from-primary/10 via-accent/50 to-primary/10 lg:block"
             aria-hidden="true"
           />
-          <ol className="grid gap-10 md:grid-cols-2 md:gap-6 lg:grid-cols-4">
+          <ol data-reveal-group data-stagger="0.15" className="grid gap-10 md:grid-cols-2 md:gap-6 lg:grid-cols-4">
             {processSteps.map((step, i) => (
               <li key={step.title} className="relative">
                 <div className="relative z-10 mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent text-lg font-semibold text-white shadow-lg shadow-primary/20 ring-4 ring-surface">
@@ -31,7 +32,7 @@ export default function Process() {
             ))}
           </ol>
         </div>
-        <div className="mt-12 text-center">
+        <div data-reveal className="mt-12 text-center">
           <MoreLink href="/approach">See how we work</MoreLink>
         </div>
       </div>

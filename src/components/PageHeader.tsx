@@ -31,11 +31,13 @@ export default function PageHeader({
       {backgroundVideo ? (
         <>
           {/* Full-bleed background video across the whole banner */}
-          <LoopVideo
-            src={backgroundVideo}
-            style={{ objectPosition: videoPosition }}
-            className="absolute inset-0 -z-10 h-full w-full object-cover"
-          />
+          <div data-scroll-zoom className="absolute inset-0 -z-10">
+            <LoopVideo
+              src={backgroundVideo}
+              style={{ objectPosition: videoPosition }}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </div>
           {/* Light overlays keep dark text readable while the video shows through */}
           <div className="absolute inset-0 -z-10 bg-white/45" aria-hidden="true" />
           <div
@@ -64,18 +66,25 @@ export default function PageHeader({
         </>
       )}
 
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+      <div data-hero-content className="mx-auto w-full max-w-7xl px-5 sm:px-8">
+        <p data-enter className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
           {eyebrow}
         </p>
-        <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">
+        <h1
+          data-enter
+          style={{ "--enter-i": 1 } as React.CSSProperties}
+          className="mt-4 max-w-4xl text-4xl font-semibold leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">
           {title}
         </h1>
         <span
+          data-reveal-rule
           className="mt-6 block h-1 w-16 rounded-full bg-gradient-to-r from-primary to-accent"
           aria-hidden="true"
         />
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink/75 sm:text-lg lg:text-xl">
+        <p
+          data-enter
+          style={{ "--enter-i": 2 } as React.CSSProperties}
+          className="mt-6 max-w-2xl text-base leading-relaxed text-ink/75 sm:text-lg lg:text-xl">
           {description}
         </p>
       </div>

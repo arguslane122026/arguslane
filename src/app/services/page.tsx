@@ -43,6 +43,8 @@ export default function ServicesPage() {
             <article
               key={s.slug}
               id={s.slug}
+              data-reveal
+              data-spotlight
               className="grid gap-8 rounded-3xl border border-line bg-white p-6 shadow-sm shadow-primary/5 sm:p-10 lg:grid-cols-5 lg:gap-12"
             >
               <div className="lg:col-span-2">
@@ -60,7 +62,7 @@ export default function ServicesPage() {
                 <p className="mt-4 leading-relaxed text-muted">{s.overview}</p>
               </div>
 
-              <div className="grid gap-6 sm:grid-cols-2 lg:col-span-3">
+              <div data-reveal-group data-stagger="0.12" className="grid gap-6 sm:grid-cols-2 lg:col-span-3">
                 <div className="rounded-2xl bg-primary-light p-6">
                   <h3 className="text-sm font-semibold uppercase tracking-wider text-primary">
                     What we deliver

@@ -10,11 +10,15 @@ export default function CtaBanner({
 }) {
   return (
     <section className="bg-white px-5 py-20 sm:px-8 sm:py-24">
-      <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-gradient-to-br from-primary to-primary-dark px-6 py-14 text-center shadow-2xl shadow-primary/25 sm:px-12 sm:py-16">
+      <div
+        data-reveal
+        data-glow-area
+        className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-gradient-to-br from-primary to-primary-dark px-6 py-14 text-center shadow-2xl shadow-primary/25 sm:px-12 sm:py-16">
         <div
           className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-accent/40 blur-3xl"
           aria-hidden="true"
         />
+        <div data-glow className="bg-accent/35" aria-hidden="true" />
         <div className="relative">
           <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
             {title}
@@ -24,7 +28,8 @@ export default function CtaBanner({
           </p>
           <Link
             href="/contact"
-            className="mt-8 inline-flex rounded-full bg-white px-7 py-3.5 text-base font-semibold text-primary shadow-lg transition hover:bg-accent-light"
+            data-magnetic
+            className="mt-8 inline-flex rounded-full bg-white px-7 py-3.5 text-base font-semibold text-primary shadow-lg transition-[color,background-color,border-color,box-shadow] duration-300 hover:bg-accent-light"
           >
             Book a consultation
           </Link>

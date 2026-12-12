@@ -23,10 +23,11 @@ export default function ApproachPage() {
       <section className="bg-white py-16 sm:py-24">
         <div className="relative mx-auto max-w-4xl px-5 sm:px-8">
           <span
+            data-scrub-line="y"
             className="absolute bottom-8 left-[2.75rem] top-8 w-0.5 -translate-x-1/2 bg-gradient-to-b from-primary via-accent to-primary/20 sm:left-[4rem]"
             aria-hidden="true"
           />
-          <ol>
+          <ol data-reveal-group data-stagger="0.12">
           {processSteps.map((step, i) => (
             <li key={step.title} className="relative flex gap-5 pb-12 last:pb-0 sm:gap-8">
               <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent text-base font-semibold text-white shadow-lg shadow-primary/20 ring-4 ring-white sm:h-16 sm:w-16 sm:text-lg">
@@ -57,11 +58,12 @@ export default function ApproachPage() {
             title="Engagement models that fit your needs"
             description="Start small or go big. We shape every engagement around where you are today."
           />
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div data-reveal-group className="mt-12 grid gap-6 md:grid-cols-3">
             {engagementModels.map((m) => (
               <div
                 key={m.title}
-                className="flex flex-col rounded-2xl border border-line bg-white p-8 shadow-sm shadow-primary/5 transition hover:-translate-y-1 hover:border-accent/50 hover:shadow-xl hover:shadow-primary/10"
+                data-spotlight
+                className="flex flex-col rounded-2xl border border-line bg-white p-8 shadow-sm shadow-primary/5 transition-[translate,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-xl hover:shadow-primary/10"
               >
                 <h3 className="text-xl font-semibold text-ink">{m.title}</h3>
                 <p className="mt-3 flex-1 leading-relaxed text-muted">{m.description}</p>

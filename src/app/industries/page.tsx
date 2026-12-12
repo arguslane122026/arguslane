@@ -21,11 +21,12 @@ export default function IndustriesPage() {
       />
 
       <section className="bg-white py-16 sm:py-24">
-        <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-3 xl:grid-cols-4">
+        <div data-reveal-group data-stagger="0.07" className="mx-auto grid max-w-7xl gap-6 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-3 xl:grid-cols-4">
           {industries.map((ind) => (
             <article
               key={ind.name}
-              className="group flex flex-col rounded-2xl border border-line bg-white p-7 shadow-sm shadow-primary/5 transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-xl hover:shadow-primary/10"
+              data-spotlight
+              className="group flex flex-col rounded-2xl border border-line bg-white p-7 shadow-sm shadow-primary/5 transition-[translate,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-xl hover:shadow-primary/10"
             >
               <span
                 className="h-1 w-10 rounded-full bg-gradient-to-r from-primary to-accent transition-all group-hover:w-16"

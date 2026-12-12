@@ -18,10 +18,11 @@ export default function WhyUs() {
           </MoreLink>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div data-reveal-group className="grid gap-5 sm:grid-cols-2">
           {differentiators.map((d, i) => (
             <div
               key={d.title}
+              data-spotlight
               className={`rounded-2xl border p-6 ${
                 i % 3 === 0
                   ? "border-primary/15 bg-primary-light"

@@ -25,7 +25,7 @@ export default function ContactPage() {
       <section className="bg-surface py-16 sm:py-24">
         <div className="mx-auto max-w-3xl px-5 sm:px-8">
           <SectionHeading eyebrow="FAQ" title="Common questions" />
-          <div className="mt-10 space-y-4">
+          <div data-reveal-group data-stagger="0.06" className="mt-10 space-y-4">
             {faqs.map((f) => (
               <details
                 key={f.q}

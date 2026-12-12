@@ -11,17 +11,17 @@ export default function Industries() {
           title="AI expertise across sectors"
           description="We adapt proven AI patterns to the regulations, data and workflows of your industry."
         />
-        <ul className="mt-12 flex flex-wrap justify-center gap-3">
+        <ul data-reveal-group data-stagger="0.05" className="mt-12 flex flex-wrap justify-center gap-3">
           {industries.map(({ name }) => (
             <li
               key={name}
-              className="rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-ink/85 shadow-sm shadow-primary/5 transition hover:border-accent hover:text-primary sm:text-base"
+              className="rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-ink/85 shadow-sm shadow-primary/5 transition-colors hover:border-accent hover:text-primary sm:text-base"
             >
               {name}
             </li>
           ))}
         </ul>
-        <div className="mt-12 text-center">
+        <div data-reveal className="mt-12 text-center">
           <MoreLink href="/industries">Explore industry use cases</MoreLink>
         </div>
       </div>

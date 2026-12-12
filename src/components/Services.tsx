@@ -14,14 +14,15 @@ export default function Services() {
           description="From the first strategy conversation to models running in production, we cover every step of your AI journey."
         />
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div data-reveal-group className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((s) => (
             <Link
               key={s.slug}
               href={`/services#${s.slug}`}
-              className="group relative flex flex-col rounded-2xl border border-line bg-white p-6 shadow-sm shadow-primary/5 transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-xl hover:shadow-primary/10"
+              data-spotlight
+              className="group relative flex flex-col rounded-2xl border border-line bg-white p-6 shadow-sm shadow-primary/5 transition-[translate,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-xl hover:shadow-primary/10"
             >
-              <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary-light text-primary transition group-hover:bg-gradient-to-br group-hover:from-primary group-hover:to-accent group-hover:text-white">
+              <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary-light text-primary transition-colors duration-300 group-hover:bg-gradient-to-br group-hover:from-primary group-hover:to-accent group-hover:text-white">
                 <Icon name={s.icon} />
               </div>
               <h3 className="text-lg font-semibold text-ink">{s.title}</h3>
@@ -39,7 +40,7 @@ export default function Services() {
             </Link>
           ))}
         </div>
-        <div className="mt-12 text-center">
+        <div data-reveal className="mt-12 text-center">
           <MoreLink href="/services">View all services in detail</MoreLink>
         </div>
       </div>

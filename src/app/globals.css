@@ -59,3 +59,91 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =====================================================================
+   MOTION (driven by src/components/Motion.tsx)
+   `html.motion` is added before first paint unless the visitor prefers
+   reduced motion, so these hidden states never flash or trap content.
+   ===================================================================== */
+html.motion [data-reveal],
+html.motion [data-reveal-group] > * {
+  opacity: 0;
+  visibility: hidden;
+}
+html.motion [data-reveal-rule] {
+  transform: scaleX(0);
+}
+html.motion [data-scrub-line="x"] {
+  transform: scaleX(0);
+}
+html.motion [data-scrub-line="y"] {
+  transform: scaleY(0);
+}
+[data-reveal-rule],
+[data-scrub-line="x"] {
+  transform-origin: left center;
+}
+[data-scrub-line="y"] {
+  transform-origin: center top;
+}
+[data-scroll-progress] {
+  transform: scaleX(0);
+}
+
+/* Staggered entrance for above-the-fold copy (hero and page headers).
+   Pure CSS so it starts with the first paint, not after hydration. */
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+html.motion [data-enter] {
+  animation: enter-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--enter-i, 0) * 110ms + 120ms);
+}
+
+/* Cursor spotlight on cards: position comes from --mx/--my set by Motion.tsx. */
+[data-spotlight] {
+  position: relative;
+  isolation: isolate;
+}
+[data-spotlight]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in oklab, var(--brand-accent) 13%, transparent),
+    transparent 45%
+  );
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-spotlight]:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Soft glow that trails the cursor inside [data-glow-area] sections. */
+[data-glow] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 36rem;
+  height: 36rem;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  filter: blur(40px);
+}

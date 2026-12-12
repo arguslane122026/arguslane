@@ -10,7 +10,7 @@ export default function SectionHeading({
   center?: boolean;
 }) {
   return (
-    <div className={`max-w-3xl ${center ? "mx-auto text-center" : ""}`}>
+    <div data-reveal className={`max-w-3xl ${center ? "mx-auto text-center" : ""}`}>
       <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
         {eyebrow}
       </p>
@@ -18,7 +18,8 @@ export default function SectionHeading({
         {title}
       </h2>
       <span
-        className={`mt-5 block h-1 w-14 rounded-full bg-gradient-to-r from-primary to-accent ${center ? "mx-auto" : ""}`}
+        data-reveal-rule
+        className={`mt-5 block h-1 w-14 rounded-full bg-gradient-to-r from-primary to-accent ${center ? "mx-auto origin-center" : ""}`}
         aria-hidden="true"
       />
       {description && (
