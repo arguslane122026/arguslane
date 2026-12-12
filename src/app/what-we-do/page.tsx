@@ -65,6 +65,8 @@ export default function WhatWeDoPage() {
           <h2 className="font-display text-2xl text-ink sm:text-3xl">How else we can help</h2>
           <div className="mt-8 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2">
             {[
+              { href: "/approach", title: "How we work", text: "Our approach and ways to work together." },
+              { href: "/industries", title: "Industries", text: "The sectors we focus on." },
               { href: "/platform", title: "Platform", text: "ArgusAtlas and Your Enterprise Atlas." },
               { href: "/who-we-are", title: "Who we are", text: "Our story and how we think about AI." },
             ].map((c) => (

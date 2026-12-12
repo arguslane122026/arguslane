@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import TextLink from "./TextLink";
 
 const lines = [
   { label: "Map", text: "We find where AI fits in your workflows, so you invest where it pays off." },
@@ -15,6 +16,7 @@ export default function Statement() {
           <h2 className="font-display text-4xl leading-[1.05] text-ink sm:text-5xl lg:text-6xl">
             How we help
           </h2>
+          <TextLink href="/approach" className="mt-8">See how we work</TextLink>
         </Reveal>
         <ol className="lg:col-span-3">
           {lines.map((l, i) => (

@@ -7,6 +7,8 @@
 export const navLinks = [
   { href: "/who-we-are", label: "Who we are" },
   { href: "/what-we-do", label: "What we do" },
+  { href: "/approach", label: "Approach" },
+  { href: "/industries", label: "Industries" },
   { href: "/platform", label: "Platform" },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -530,20 +532,32 @@ export const principles = [
 
 export const faqs = [
   {
-    q: "Where should we start?",
-    a: "Map is the first tier: an AI opportunity scan, use-case scoring and a short version of the feasibility report, over 2 to 3 weeks.",
+    q: "We are new to AI. Where should we start?",
+    a: "Start with a conversation. We help you find where AI can make a real difference, and where it should not be used, before you invest.",
   },
   {
-    q: "Can we stop after the feasibility report?",
-    a: "Yes. The feasibility report stands on its own, with a recommendation memo for leadership sign-off.",
+    q: "Is ArgusLane only for large enterprises?",
+    a: "No. We work with companies of every size and shape each engagement to fit your scale and pace.",
   },
   {
-    q: "Do you build the agents?",
-    a: "Agent use-case specs do not include the build. Agent prototype, Agent in production and Fleet packages cover delivery.",
+    q: "Do we need to buy new AI tools?",
+    a: "Not necessarily. We start with the platforms you already use, and only recommend new ones when they clearly earn their place.",
   },
   {
-    q: "Where does Atlas run?",
-    a: "Client-owned, built in your environment and maintained by us, or in the ArgusLane Knowledge Centre, managed by us.",
+    q: "Which AI models and vendors do you work with?",
+    a: "We are vendor neutral. We compare options against your needs, budget and existing systems, and recommend what fits.",
+  },
+  {
+    q: "How do you keep our data safe?",
+    a: "Data handling is agreed before work begins, and permissions, guardrails and audit trails are built in from day one.",
+  },
+  {
+    q: "How long does an engagement take?",
+    a: "It depends on the question you need answered. Some engagements take a few weeks; others run alongside you over time. We agree the scope up front.",
+  },
+  {
+    q: "Will our team be able to run what you build?",
+    a: "Yes. We train your people and hand over clear guides, and we can stay on to help you govern AI as it grows.",
   },
 ];
 
@@ -648,7 +662,7 @@ export const industries: Industry[] = [
       "Strict rules on data, model risk and audit trails",
       "Many AI pilots, but few that reach production",
     ],
-    relatedAreas: ["AI strategy and opportunity", "Agents you can trust", "Responsible AI and policy"],
+    relatedAreas: ["AI strategy", "AI agents", "AI governance"],
   },
   {
     slug: "healthcare-and-life-sciences",
@@ -660,7 +674,7 @@ export const industries: Industry[] = [
       "Sensitive patient data that cannot leave approved systems",
       "High stakes when AI output is wrong",
     ],
-    relatedAreas: ["Responsible AI and policy", "Knowledge and decision logic", "Pilots that prove value"],
+    relatedAreas: ["AI governance", "Company knowledge", "Pilots"],
   },
   {
     slug: "consumer-and-retail",
@@ -672,7 +686,7 @@ export const industries: Industry[] = [
       "Product and pricing data spread across many systems",
       "Pressure to show a return on AI spend quickly",
     ],
-    relatedAreas: ["AI-native process redesign", "Agents you can trust", "Pilots that prove value"],
+    relatedAreas: ["Process redesign", "AI agents", "Pilots"],
   },
   {
     slug: "industrials-and-energy",
@@ -684,7 +698,7 @@ export const industries: Industry[] = [
       "Procedures and manuals that are hard to search",
       "Safety rules that AI must never bend",
     ],
-    relatedAreas: ["Knowledge and decision logic", "AI-native process redesign", "People and enablement"],
+    relatedAreas: ["Company knowledge", "Process redesign", "Ongoing partnership"],
   },
   {
     slug: "technology-media-and-telecom",
@@ -696,7 +710,7 @@ export const industries: Industry[] = [
       "Support and operations teams stretched by growth",
       "Shipping AI features that customers can trust",
     ],
-    relatedAreas: ["Feasibility and vendor choice", "Agents you can trust", "Ongoing guidance"],
+    relatedAreas: ["Readiness", "AI agents", "Your existing tools"],
   },
   {
     slug: "government-and-public-sector",
@@ -708,7 +722,7 @@ export const industries: Industry[] = [
       "A need for fairness, transparency and human review",
       "Data residency and security requirements",
     ],
-    relatedAreas: ["Responsible AI and policy", "AI strategy and opportunity", "People and enablement"],
+    relatedAreas: ["AI governance", "AI strategy", "Ongoing partnership"],
   },
 ];
 
@@ -759,4 +773,30 @@ export const roiSteps: { label: string; text: string }[] = [
   { label: "Work with what you have", text: "We put AI to work inside the tools and systems your teams already rely on." },
   { label: "Govern it for you", text: "We set the rules, checks and controls that keep AI accurate, safe and accountable." },
   { label: "Keep the value visible", text: "We track what changes, so you always know what AI is doing for your business." },
+];
+
+/* ------------------------------ Approach page ------------------------------ */
+export const approachSteps = [
+  { title: "Discover", text: "We learn how your business runs and where AI could make a real difference." },
+  { title: "Decide", text: "We weigh value, risk and readiness, and agree what to do first, and what not to do." },
+  { title: "Deliver", text: "We put AI to work with your teams, inside the tools you already use." },
+  { title: "Govern", text: "We keep AI safe, accurate and improving long after launch." },
+];
+
+export const engagementModels = [
+  {
+    title: "Focused sprints",
+    text: "Short engagements that answer one important question, fast.",
+    bestFor: "Getting clarity before you commit",
+  },
+  {
+    title: "Projects",
+    text: "A dedicated team that takes an idea through to working AI.",
+    bestFor: "A use case that is ready to build",
+  },
+  {
+    title: "Ongoing partnership",
+    text: "Advice, ownership and governance that grow with your AI.",
+    bestFor: "Teams scaling AI across the business",
+  },
 ];

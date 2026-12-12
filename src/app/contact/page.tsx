@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import Contact from "@/components/Contact";
+import Faq from "@/components/Faq";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -17,6 +18,7 @@ export default function ContactPage() {
       />
 
       <Contact heading={false} />
+      <Faq surface />
 
     </>
   );

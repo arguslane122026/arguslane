@@ -1,4 +1,5 @@
 import OutlineButton from "./OutlineButton";
+import TextLink from "./TextLink";
 
 export default function Hero() {
   return (
@@ -23,6 +24,7 @@ export default function Hero() {
 
         <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
           <OutlineButton href="/contact">Contact us</OutlineButton>
+          <TextLink href="/what-we-do" className="self-center">See what we do</TextLink>
         </div>
 
       </div>
