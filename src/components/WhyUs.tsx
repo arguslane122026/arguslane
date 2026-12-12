@@ -13,7 +13,7 @@ export default function WhyUs() {
             title="we will tell you when the answer is no."
             description="Use-case scoring ends in a go, wait or no-go call, with the reason. We say plainly where AI should not be used."
           />
-          <MoreLink href="/about" className="mt-10">
+          <MoreLink href="/who-we-are" className="mt-10">
             Read more about us
           </MoreLink>
         </Reveal>

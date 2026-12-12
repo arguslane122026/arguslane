@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Montserrat } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -44,16 +45,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${montserrat.variable} h-full antialiased [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
     >
-      <head>
-        {/* Apply the saved theme before first paint so there is no flash */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='dark'?'dark':'light'}catch(e){}",
-          }}
-        />
-      </head>
       <body className="min-h-full flex flex-col">
+        {/* Apply the saved theme before first paint so there is no flash */}
+        <Script id="theme-init" strategy="beforeInteractive">
+          {"try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='dark'?'dark':'light'}catch(e){}"}
+        </Script>
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

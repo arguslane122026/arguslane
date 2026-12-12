@@ -9,8 +9,8 @@ export default function CtaBanner({
   description?: string;
 }) {
   return (
-    <section className="border-t border-line bg-background px-5 py-24 sm:px-8 sm:py-32">
-      <div className="mx-auto max-w-7xl">
+    <section className="border-t border-line bg-background py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <h2 className="font-display max-w-3xl text-4xl leading-[1.05] text-ink sm:text-6xl">
           {title}
         </h2>

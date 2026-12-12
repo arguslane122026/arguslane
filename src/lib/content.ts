@@ -5,7 +5,8 @@
    ===================================================================== */
 
 export const navLinks = [
-  { href: "/about", label: "About" },
+  { href: "/who-we-are", label: "Who we are" },
+  { href: "/what-we-do", label: "What we do" },
   { href: "/platform", label: "Platform" },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -543,5 +544,180 @@ export const faqs = [
   {
     q: "Where does Atlas run?",
     a: "Client-owned, built in your environment and maintained by us, or in the ArgusLane Knowledge Centre, managed by us.",
+  },
+];
+
+/* ------------------------------ Services page (grouped by the problem we fix) ------------------------------ */
+export type ServiceArea = {
+  title: string;
+  problem: string;
+  fix: string;
+  outcomes: string[];
+};
+
+export const serviceGroups: { title: string; intro: string; areas: ServiceArea[] }[] = [
+  {
+    title: "Decide where AI pays off",
+    intro: "Before you spend, know what is worth building and what is not.",
+    areas: [
+      {
+        title: "AI strategy and opportunity",
+        problem: "Ideas for AI everywhere, but no clear view of where it actually helps.",
+        fix: "We study how work really flows and score every idea on value, risk and data readiness.",
+        outcomes: ["A map of where effort is lost", "A go, wait or no-go call on every idea", "Quick wins and longer-term bets"],
+      },
+      {
+        title: "Feasibility and vendor choice",
+        problem: "Big decisions on tools and vendors made on demos and claims.",
+        fix: "We test whether it can be done, at what cost and risk, and compare options without vendor bias.",
+        outcomes: ["Build, buy or partner, compared", "Security and data residency checked", "A clear recommendation for sign-off"],
+      },
+      {
+        title: "Pilots that prove value",
+        problem: "Pilots that run on with no way to tell if they worked.",
+        fix: "We choose the right first use case and agree how success is judged before work starts.",
+        outcomes: ["Success and stop criteria set up front", "A baseline to measure against", "A clear scale-or-stop decision"],
+      },
+    ],
+  },
+  {
+    title: "Rebuild work with AI inside",
+    intro: "Change how the work is done, not just the tools around it.",
+    areas: [
+      {
+        title: "AI-native process redesign",
+        problem: "AI added on top of old processes, so little really changes.",
+        fix: "We rebuild one workflow at a time with AI built in, and remove the steps it no longer needs.",
+        outcomes: ["Work split between people, agents and systems", "Human checkpoints where they matter", "Updated roles and procedures"],
+      },
+      {
+        title: "Agents you can trust",
+        problem: "Agents that act without clear limits, or are never tested properly.",
+        fix: "We define what an agent may do and when a person takes over, then test it hard before launch.",
+        outcomes: ["Clear scope, access and handoff rules", "Tests for accuracy, refusals and data leaks", "Checks you can rerun after every change"],
+      },
+      {
+        title: "Responsible AI and policy",
+        problem: "Staff using AI tools with no shared rules on data or review.",
+        fix: "We set plain rules on what is allowed, which data can be used and when people must check the output.",
+        outcomes: ["Approved, restricted and banned uses", "Data rules for company and customer data", "Escalation steps when something goes wrong"],
+      },
+    ],
+  },
+  {
+    title: "Make it last",
+    intro: "Keep AI accurate, owned and well run long after launch.",
+    areas: [
+      {
+        title: "Knowledge and decision logic",
+        problem: "The rules behind key decisions live in people's heads.",
+        fix: "We capture how decisions are really made, including the exceptions, in a form you own.",
+        outcomes: ["Documented rules and decision tables", "Exceptions with named owners", "A reliable source for AI tools and agents"],
+      },
+      {
+        title: "People and enablement",
+        problem: "Teams unsure how to use AI well, or how to check what it produces.",
+        fix: "We run hands-on sessions built around each team's own work, on approved tools and safe data.",
+        outcomes: ["Practical habits for everyday work", "Knowing when AI fails and how to check", "Clear do's and don'ts for data"],
+      },
+      {
+        title: "Ongoing guidance",
+        problem: "No one owns the AI roadmap once the project team moves on.",
+        fix: "We stay alongside you, owning priorities and decisions, or as an advisor on call.",
+        outcomes: ["A named product owner for your AI work", "Second opinions on vendors and proposals", "Briefings on changes that matter"],
+      },
+    ],
+  },
+];
+
+/** URL-safe id for a service area, used for /what-we-do#anchors. */
+export const areaSlug = (title: string) =>
+  title.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+export const allServiceAreas = serviceGroups.flatMap((g) => g.areas);
+
+/* ------------------------------ Industries ------------------------------
+   Sector focus for positioning. Challenges are common to each sector, not client claims. */
+export type Industry = {
+  slug: string;
+  name: string;
+  description: string;
+  subsectors: string[];
+  challenges: string[];
+  relatedAreas: string[]; // service area titles from serviceGroups
+};
+
+export const industries: Industry[] = [
+  {
+    slug: "financial-services",
+    name: "Financial Services",
+    description: "Banks, insurers and asset managers moving AI from pilots into regulated, day-to-day work.",
+    subsectors: ["Banking and capital markets", "Insurance", "Wealth and asset management"],
+    challenges: [
+      "Document-heavy work such as onboarding, underwriting and claims",
+      "Strict rules on data, model risk and audit trails",
+      "Many AI pilots, but few that reach production",
+    ],
+    relatedAreas: ["AI strategy and opportunity", "Agents you can trust", "Responsible AI and policy"],
+  },
+  {
+    slug: "healthcare-and-life-sciences",
+    name: "Healthcare and Life Sciences",
+    description: "Hospitals, pharma and health insurers using AI while protecting patient data.",
+    subsectors: ["Hospitals and providers", "Pharma and life sciences", "Health insurance"],
+    challenges: [
+      "Clinical and admin staff buried in documentation",
+      "Sensitive patient data that cannot leave approved systems",
+      "High stakes when AI output is wrong",
+    ],
+    relatedAreas: ["Responsible AI and policy", "Knowledge and decision logic", "Pilots that prove value"],
+  },
+  {
+    slug: "consumer-and-retail",
+    name: "Consumer and Retail",
+    description: "Retailers and brands using AI across customer service, catalogues and supply chains.",
+    subsectors: ["Retail and e-commerce", "Consumer goods", "Hospitality and travel"],
+    challenges: [
+      "High volumes of customer queries across channels",
+      "Product and pricing data spread across many systems",
+      "Pressure to show a return on AI spend quickly",
+    ],
+    relatedAreas: ["AI-native process redesign", "Agents you can trust", "Pilots that prove value"],
+  },
+  {
+    slug: "industrials-and-energy",
+    name: "Industrials and Energy",
+    description: "Manufacturers, energy and logistics firms putting AI into operations and field work.",
+    subsectors: ["Manufacturing", "Energy and utilities", "Logistics and supply chain"],
+    challenges: [
+      "Expert knowledge held by a few senior staff",
+      "Procedures and manuals that are hard to search",
+      "Safety rules that AI must never bend",
+    ],
+    relatedAreas: ["Knowledge and decision logic", "AI-native process redesign", "People and enablement"],
+  },
+  {
+    slug: "technology-media-and-telecom",
+    name: "Technology, Media and Telecom",
+    description: "Software, media and telecom companies building AI into products and operations.",
+    subsectors: ["Software and SaaS", "Telecom", "Media and entertainment"],
+    challenges: [
+      "Choosing between many fast-changing models and vendors",
+      "Support and operations teams stretched by growth",
+      "Shipping AI features that customers can trust",
+    ],
+    relatedAreas: ["Feasibility and vendor choice", "Agents you can trust", "Ongoing guidance"],
+  },
+  {
+    slug: "government-and-public-sector",
+    name: "Government and Public Sector",
+    description: "Public bodies and education providers using AI to serve people fairly and transparently.",
+    subsectors: ["Public services", "Education", "Infrastructure"],
+    challenges: [
+      "Large volumes of applications, forms and records",
+      "A need for fairness, transparency and human review",
+      "Data residency and security requirements",
+    ],
+    relatedAreas: ["Responsible AI and policy", "AI strategy and opportunity", "People and enablement"],
   },
 ];

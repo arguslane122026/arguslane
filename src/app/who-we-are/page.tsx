@@ -5,12 +5,12 @@ import CtaBanner from "@/components/CtaBanner";
 import { differentiators, principles } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "Who we are",
   description:
     "At ArgusLane, we give vendor-neutral advice, honest go or no-go calls, outputs you own, and evaluation before launch.",
 };
 
-export default function AboutPage() {
+export default function WhoWeArePage() {
   return (
     <>
       <PageHeader
