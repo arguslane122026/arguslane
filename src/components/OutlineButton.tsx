@@ -19,7 +19,8 @@ export default function OutlineButton({
     <Link
       href={href}
       onClick={onClick}
-      className={`group inline-flex items-center justify-center border border-line-strong bg-transparent font-semibold uppercase tracking-[0.24em] text-ink transition duration-300 hover:border-accent hover:bg-ink/5 hover:text-accent ${pad} ${className}`}
+      data-magnetic
+      className={`group inline-flex items-center justify-center border border-line-strong bg-transparent font-semibold uppercase tracking-[0.24em] text-ink transition-[color,background-color,border-color] duration-300 hover:border-accent hover:bg-ink/5 hover:text-accent ${pad} ${className}`}
     >
       {children}
       <svg

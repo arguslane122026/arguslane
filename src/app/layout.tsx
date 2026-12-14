@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Motion from "@/components/Motion";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -36,6 +37,11 @@ export const viewport: Viewport = {
   ],
 };
 
+// Runs before first paint: opt in to entrance animations (so content can start
+// hidden without flashing), unless the visitor prefers reduced motion. If the JS
+// bundle never loads, the fallback timer reveals everything after 4s.
+const motionBootstrap = `(function(){try{var d=document.documentElement;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("motion");setTimeout(function(){if(!d.classList.contains("motion-live"))d.classList.remove("motion")},4000)}catch(e){}})();`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -51,6 +57,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Script id="theme-init" strategy="beforeInteractive">
           {"try{document.documentElement.dataset.theme='light'}catch(e){}"}
         </Script>
+        <Script id="motion-init" strategy="beforeInteractive">
+          {motionBootstrap}
+        </Script>
+        <Motion />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

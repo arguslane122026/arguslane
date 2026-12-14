@@ -47,3 +47,9 @@ skills-lock.json
 
 # Local PostgreSQL data
 /db/.pgdata/
+
+# cache
+.cache
+.eslintcache
+.turbo
+.swc

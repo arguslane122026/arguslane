@@ -2,11 +2,8 @@ import Link from "next/link";
 import Logo from "./Logo";
 import { navLinks } from "@/lib/content";
 
-// Cached so the page can still be prerendered; revalidates with the default cache profile.
-async function CurrentYear() {
-  "use cache";
-  return new Date().getFullYear();
-}
+// Stamped in at build time (see next.config.ts), so it works in static exports too.
+const year = process.env.BUILD_YEAR;
 
 const link = "text-muted transition hover:text-ink";
 
@@ -30,7 +27,7 @@ export default function Footer() {
 
       <div className="border-t border-line">
         <p className="font-[family-name:var(--font-montserrat)] text-[0.72rem] font-medium tracking-[0.16em] uppercase mx-auto max-w-7xl px-5 py-6 text-muted sm:px-8">
-          © <CurrentYear /> ArgusLane. All rights reserved.
+          © {year} ArgusLane. All rights reserved.
         </p>
       </div>
     </footer>

@@ -23,10 +23,10 @@ export default function PageHeader({
     >
 
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-        <h1 className="font-display max-w-5xl text-5xl leading-[1] tracking-tight text-ink sm:text-6xl lg:text-7xl">
+        <h1 data-enter className="font-display max-w-5xl text-5xl leading-[1] tracking-tight text-ink sm:text-6xl lg:text-7xl">
           {title}
         </h1>
-        <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted sm:text-lg lg:text-xl">
+        <p data-enter style={{ "--enter-i": 1 } as React.CSSProperties} className="mt-8 max-w-2xl text-base leading-relaxed text-muted sm:text-lg lg:text-xl">
           {description}
         </p>
       </div>
