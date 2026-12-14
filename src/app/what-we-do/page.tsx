@@ -3,12 +3,12 @@ import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import CtaBanner from "@/components/CtaBanner";
 import Reveal from "@/components/Reveal";
-import { areaSlug, serviceGroups } from "@/lib/content";
+import { approachSteps, areaSlug, engagementModels, serviceGroups } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "What we do",
   description:
-    "How ArgusLane helps companies of every size find where AI fits, put it to work and govern it as it grows.",
+    "How ArgusLane helps companies of every size find where AI fits, put it to work and govern it, and how we work with you.",
 };
 
 const arrow = (
@@ -59,13 +59,64 @@ export default function WhatWeDoPage() {
         </div>
       </div>
 
+      {/* How we work (this was the separate Approach page; /approach redirects here) */}
+      <section id="how-we-work" aria-labelledby="how-we-work-title" className="scroll-mt-28 border-t border-line bg-surface py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <Reveal>
+            <h2 id="how-we-work-title" className="font-display text-3xl text-ink sm:text-4xl">
+              How we work
+            </h2>
+            <p className="mt-3 max-w-xl text-muted">A clear path from idea to impact, with a decision point at every step.</p>
+          </Reveal>
+          <Reveal>
+            <ol className="mt-10 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+              {approachSteps.map((s, i) => (
+                <li key={s.title} className="flex flex-col bg-background p-7 sm:p-8">
+                  <span className="text-xs font-semibold tracking-[0.16em] text-accent">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="font-display mt-6 text-3xl text-ink">{s.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">{s.text}</p>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Ways to work together */}
+      <section id="ways-to-work-together" aria-labelledby="ways-to-work-together-title" className="scroll-mt-28 border-t border-line bg-background py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <Reveal>
+            <h2 id="ways-to-work-together-title" className="font-display text-3xl text-ink sm:text-4xl">
+              Ways to work together
+            </h2>
+            <p className="mt-3 max-w-xl text-muted">Start small or go further. Every engagement is shaped around where you are.</p>
+          </Reveal>
+          <Reveal>
+            <div className="mt-10 grid gap-px overflow-hidden border border-line bg-line md:grid-cols-3">
+              {engagementModels.map((m) => (
+                <div key={m.title} className="flex flex-col bg-background p-7 sm:p-8">
+                  <span className="h-0.5 w-10 bg-accent" aria-hidden="true" />
+                  <h3 className="font-display mt-6 text-2xl text-ink">{m.title}</h3>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{m.text}</p>
+                  <p className="mt-6 border-t border-line pt-4 text-sm text-ink">
+                    <span className="text-muted">Best for: </span>
+                    {m.bestFor}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* How else we can help */}
       <section className="border-t border-line bg-surface py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <h2 className="font-display text-2xl text-ink sm:text-3xl">How else we can help</h2>
-          <div className="mt-8 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2">
+          <div className="mt-8 grid gap-px overflow-hidden border border-line bg-line md:grid-cols-3">
             {[
-              { href: "/approach", title: "How we work", text: "Our approach and ways to work together." },
               { href: "/industries", title: "Industries", text: "The sectors we focus on." },
               { href: "/platform", title: "Platform", text: "ArgusAtlas and Your Enterprise Atlas." },
               { href: "/who-we-are", title: "Who we are", text: "Our story and how we think about AI." },

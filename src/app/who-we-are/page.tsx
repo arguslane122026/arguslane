@@ -76,7 +76,7 @@ export default function WhoWeArePage() {
       <section className="bg-background py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <SectionHeading title="Our advantage" />
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {differentiators.map((d, i) => (
               <div key={d.title} className="rounded-sm border border-line bg-background p-7">
                 <span className="text-sm font-semibold text-accent">

@@ -27,6 +27,12 @@ export default function Hero() {
           <TextLink href="/what-we-do" className="self-center">See what we do</TextLink>
         </div>
 
+        {/* For companies already spending on AI without results */}
+        <p className="mt-14 max-w-2xl border-l border-accent pl-5 text-base leading-relaxed text-muted sm:text-lg">
+          <span className="text-ink">Already using AI, but it&apos;s just costing you?</span>{" "}
+          That&apos;s where ArgusLane works best.
+        </p>
+
       </div>
 
     </section>

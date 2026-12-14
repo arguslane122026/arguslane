@@ -7,10 +7,10 @@ import OutlineButton from "./OutlineButton";
 const chapters = [
   "In Greek myth, Argus was a giant with a hundred eyes. Some stayed open while others rested, so nothing crossed his gate unseen. We took his name for what enterprises need from AI: *full sight*, and a guardian worth trusting.",
   "For decades, software was something people operated, one form, one menu, one click at a time. Large language models changed the interface. Work can now be described in plain language, and software can *read, reason and act* on it.",
-  "Here's to being honest- there are two ways to bring AI into a company. One adds it on top of how work already runs. The other rebuilds the work with AI inside it from the start. We call the second one *AI-native*, and it is where we focus.",
+  "There are two ways to bring AI into a company. One adds it on top of how work already runs. The other rebuilds the work with AI inside it from the start. We call the second *AI-native*, and it is where we focus.",
   "We believe language models are becoming a framework for the enterprise, much as databases and cloud platforms did before them. Not a feature inside one tool, but a *shared layer* that teams, systems and agents build on.",
-  "A framework is only as sound as what it stands on. A model that does not know your rules answers confidently about someone else's company. So your knowledge must be *captured and owned by you*, and every action logged. That is what Atlas is for.",
-  "We want people to drive this, and not hand the wheel to a model. We *map the road*, say plainly where AI does not belong, and *build the lanes* that keep people in control to build a stronger & longer path for your company.",
+  "A framework is only as sound as what it stands on. A model that does not know your rules answers confidently about someone else's company. So your knowledge must be *captured and owned by you*, and every answer and action logged. That is what ArgusAtlas is for.",
+  "We want people to drive this, not hand the wheel to a model. We *map the road*, say plainly where AI does not belong, and *build the lanes* that keep your people in control as AI takes on more of the work.",
 ];
 
 type Word = { text: string; accent: boolean };

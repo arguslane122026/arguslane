@@ -3,17 +3,21 @@ import ArgusName from "./ArgusName";
 import Reveal from "./Reveal";
 import { atlasLayers, atlasStages } from "@/lib/content";
 
+// "Prepare once" is our own groundwork before an engagement, not a stage clients go through.
+const deliveryStages = atlasStages.filter((s) => s.stage !== "Prepare once");
+
 const facts = [
   { v: String(atlasLayers.length), l: "Layers" },
-  { v: String(atlasStages.length), l: "Delivery stages" },
+  { v: String(deliveryStages.length), l: "Delivery stages" },
   { v: "2", l: "Hosting options" },
 ];
 
 const proof = [
-  "Answers carry source links",
-  "Permissions, guardrails and audit trail switched on",
-  "Downloadable knowledge base export",
-  "Evaluated for accuracy, refusals and data leaks",
+  "Every answer links to its source",
+  "People and agents see only what they are allowed to",
+  "Every answer and action is logged",
+  "Tested for accuracy, refusals and data leaks",
+  "Yours to export at any time",
 ];
 
 /** Showcase for ArgusAtlas: the knowledge and control layer, also offered as a service. */
@@ -27,8 +31,9 @@ export default function AtlasSection() {
             <ArgusName suffix="Atlas" />
           </h2>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            Give AI tools and agents one trusted source of company knowledge,
-            with the controls to govern it. Hosted by you, or managed by us.
+            Give your AI tools and agents one trusted source of company
+            knowledge, and the controls to govern it. Hosted by you, or
+            managed by us.
           </p>
 
           <dl className="mt-10 grid max-w-md grid-cols-3 gap-6 border-t border-line pt-6">

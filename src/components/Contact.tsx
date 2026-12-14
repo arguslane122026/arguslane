@@ -1,5 +1,9 @@
 import ContactForm from "./ContactForm";
 import SectionHeading from "./SectionHeading";
+import { getCountryOptions } from "@/lib/countries";
+
+// Built once on the server so country names match between server and browser.
+const countries = getCountryOptions();
 
 const steps = [
   "Tell us your goals and constraints",
@@ -39,7 +43,7 @@ export default function Contact({ heading = true }: { heading?: boolean }) {
           </ol>
         </div>
         <div className="lg:col-span-3">
-          <ContactForm />
+          <ContactForm countries={countries} />
         </div>
       </div>
     </section>

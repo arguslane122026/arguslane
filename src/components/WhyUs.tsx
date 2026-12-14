@@ -11,14 +11,15 @@ export default function WhyUs() {
           <SectionHeading
             center={false}
             title="Our advantage"
-            description="Not every AI idea deserves a build. We score each one on value, risk and data readiness, and say plainly where AI should not be used."
+            description="Building an agent is the easy part. We help you decide what is worth building, where in your business it belongs and how it stays governed after launch."
           />
           <MoreLink href="/who-we-are" className="mt-10">
             Read more about us
           </MoreLink>
         </Reveal>
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        {/* One column beside the sticky heading on wide screens, so the longer descriptions stay readable */}
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
           {differentiators.map((d, i) => (
             <Reveal key={d.title} delay={i * 80}>
               <div className="slab h-full rounded-sm p-7">

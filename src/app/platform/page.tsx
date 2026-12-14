@@ -17,7 +17,7 @@ const listings = [
     suffix: "Atlas" as string | null,
     status: "Coming soon",
     description:
-      "Your company's control center, where you can see everything it knows and stay in charge.",
+      "Your company's control centre for AI: see what it knows, what it may do and what it has done.",
     points: [] as string[],
     cta: null as string | null,
   },
@@ -26,12 +26,13 @@ const listings = [
     suffix: null as string | null,
     // status: "Available as a service",
     description:
-      "Private AI built around your company, where you can see everything and stay in charge, kept in your environment.",
+      "A knowledge and control layer built around your company, kept in your environment or managed by us.",
     points: [
       "Built in your environment, or managed in the ArgusLane Knowledge Centre",
-      "Cleaned, structured knowledge base with a downloadable export",
-      "Permissions, guardrails and audit trail switched on",
-      "Evaluated for accuracy, refusals and data leaks",
+      "Your documents, rules and exceptions, cleaned, structured and yours to export",
+      "Answers that link to their source and respect who is asking",
+      "Permissions, guardrails and a log of every answer and action",
+      "Tested for accuracy, refusals and data leaks before launch",
     ],
     cta: "Contact us",
   },
@@ -42,7 +43,7 @@ export default function PlatformPage() {
     <>
       <PageHeader
         title="built to give AI a reliable source."
-        description="Our platform turns company knowledge into something AI tools and agents can trust."
+        description="Our platform turns your company's knowledge and rules into a governed source that AI tools and agents can trust."
       />
 
       <section className="bg-background pb-24 sm:pb-32">

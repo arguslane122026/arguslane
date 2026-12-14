@@ -1,13 +1,13 @@
 /* =====================================================================
    SITE CONTENT: sourced from "ArgusLane launch services (v1)".
-   - Service, package, agent and Atlas text is copied exactly from the sheets.
-   - Anything else is written to stay within what the sheets state.
+   - Service, package, agent and Atlas stage text is copied exactly from the sheets.
+   - Site copy (Atlas layers, services page, FAQs and the rest) is rewritten for
+     outside readers but stays within what the sheets state. Competitors are never named.
    ===================================================================== */
 
 export const navLinks = [
   { href: "/who-we-are", label: "Who we are" },
   { href: "/what-we-do", label: "What we do" },
-  { href: "/approach", label: "Approach" },
   { href: "/industries", label: "Industries" },
   { href: "/platform", label: "Platform" },
   { href: "/contact", label: "Contact" },
@@ -399,10 +399,10 @@ export const agents: {
 export type AtlasLayer = "Knowledge" | "Control" | "Intelligence" | "Action";
 
 export const atlasLayers: { name: AtlasLayer; description: string; optional: boolean }[] = [
-  { name: "Knowledge", description: "Cleaned, structured company knowledge with connectors and source-linked answers.", optional: false },
-  { name: "Control", description: "Permissions, guardrails, audit trail and evaluation before and after launch.", optional: false },
-  { name: "Intelligence", description: "A knowledge graph with freshness and conflict checks, added as needed.", optional: true },
-  { name: "Action", description: "Workflows, reusable skills and Argus Agents connected to Atlas, added as needed.", optional: true },
+  { name: "Knowledge", description: "Your documents, rules and exceptions, cleaned and connected to your systems. Every answer links to its source.", optional: false },
+  { name: "Control", description: "Permissions, guardrails and a record of every answer and action. Tested before launch and after every major change.", optional: false },
+  { name: "Intelligence", description: "Maps how your rules, products and processes connect, and flags content that is out of date or contradicts itself.", optional: true },
+  { name: "Action", description: "Workflows and agents that act on what Atlas knows, within the limits set in Control.", optional: true },
 ];
 
 export type AtlasItem = { item: string; layer: AtlasLayer | "All"; whenNeeded: "Standard" | "As needed" };
@@ -498,35 +498,49 @@ export const processSteps = [
 
 export const differentiators = [
   {
+    title: "Value, not just agents",
+    description:
+      "An agent is a means, not the goal. We focus your effort on the work that moves your business, and build only what will pay back.",
+  },
+  {
+    title: "Every layer, not just one",
+    description:
+      "Most AI tools automate one layer, such as a chatbot at the front door. We look across the whole cycle, from data and decisions to process and people, and automate the layer that will actually speed it up.",
+  },
+  {
     title: "Independent",
-    description: "Our advice is shaped by your needs, not by any vendor.",
+    description:
+      "We are not tied to any model or vendor. We test the options on tasks from your own work, and recommend what fits your needs, budget and systems.",
   },
   {
     title: "Honest",
-    description: "We tell you where AI helps, and where it does not.",
+    description:
+      "Every idea gets a clear go, wait or no-go, with the reason behind it. When the answer is a better process rather than more AI, we say so.",
   },
   {
     title: "Yours to keep",
-    description: "What we build with you stays with you.",
+    description:
+      "Your rules, decision logic and knowledge are captured in a form you own and can export at any time, so the know-how stays with you.",
   },
   {
-    title: "Built to last",
-    description: "We test before launch and keep checking long after it.",
+    title: "Governed after launch",
+    description:
+      "We test AI on your real work before launch, then keep watching it: we monitor what it does, keep your rules current and retest after every major change.",
   },
 ];
 
 export const principles = [
   {
     title: "Evidence first",
-    description: "Decisions are made on what the data shows, not on hype.",
+    description: "We decide on evidence from your own work, not on demos or hype.",
   },
   {
     title: "Control by design",
-    description: "Safeguards are part of the build from day one, not added later.",
+    description: "Permissions, guardrails and audit trails are built in from day one.",
   },
   {
     title: "People in the loop",
-    description: "AI supports your people. It does not replace their judgement.",
+    description: "We mark where a person must approve, so judgement stays with your people.",
   },
 ];
 
@@ -541,15 +555,23 @@ export const faqs = [
   },
   {
     q: "Do we need to buy new AI tools?",
-    a: "Not necessarily. We start with the platforms you already use, and only recommend new ones when they clearly earn their place.",
+    a: "Not necessarily. We start with the AI already built into the platforms you use, and recommend new tools only when they earn their place.",
   },
   {
     q: "Which AI models and vendors do you work with?",
-    a: "We are vendor neutral. We compare options against your needs, budget and existing systems, and recommend what fits.",
+    a: "We are vendor neutral. We test options on the same tasks from your own work, check security and data residency, and recommend what fits.",
+  },
+  {
+    q: "How are you different from an AI agent or chatbot company?",
+    a: "Agent and chatbot companies sell their own platform. We start from your work: we help you choose the right tools and keep them governed.",
+  },
+  {
+    q: "How is ArgusAtlas different from a chatbot that searches our documents?",
+    a: "A document chatbot finds text. ArgusAtlas also holds the rules and exceptions your people apply, controls access and logs every answer.",
   },
   {
     q: "How do you keep our data safe?",
-    a: "Data handling is agreed before work begins, and permissions, guardrails and audit trails are built in from day one.",
+    a: "We agree data handling before work begins. Your knowledge can stay in your environment, access follows your permissions, and we test for leaks.",
   },
   {
     q: "How long does an engagement take?",
@@ -571,43 +593,43 @@ export type ServiceArea = {
 export const serviceGroups: { title: string; intro: string; areas: ServiceArea[] }[] = [
   {
     title: "Find where AI fits",
-    intro: "Know where AI can make a real difference before you invest.",
+    intro: "Know what AI can do for your business, and what it cannot, before you invest.",
     areas: [
       {
         title: "AI strategy",
-        problem: "Everyone is talking about AI. Few know where it truly fits.",
-        fix: "We help you find the opportunities worth pursuing, and the ones to leave alone.",
+        problem: "Every vendor has an AI pitch. Few start from how your work runs.",
+        fix: "We map how work really flows and score each idea on value, risk and data readiness.",
       },
       {
         title: "Readiness",
-        problem: "Not every idea is ready, and not every tool is right.",
-        fix: "We test what is possible with your data, systems and budget before you commit.",
+        problem: "Good ideas stall on poor data, the wrong tool or unplanned costs.",
+        fix: "We check your data, compare build or buy, and estimate running costs first.",
       },
       {
         title: "Pilots",
-        problem: "Pilots often run on without a clear answer.",
-        fix: "We design pilots that end in a confident decision to scale or stop.",
+        problem: "Pilots drift on because no one agreed what success looks like.",
+        fix: "We set success and stop criteria first, so each pilot ends in a clear decision.",
       },
     ],
   },
   {
     title: "Put AI to work",
-    intro: "Bring AI into the way your business already runs.",
+    intro: "Build AI into the work itself, inside the tools your teams already use.",
     areas: [
       {
         title: "Process redesign",
         problem: "Adding AI to old ways of working changes very little.",
-        fix: "We reshape everyday work so AI and your people each do what they do best.",
+        fix: "We cut steps that no longer need to exist and split work between people and agents.",
       },
       {
         title: "AI agents",
-        problem: "Agents can save hours of work, or create new risks.",
-        fix: "We help you put agents to work inside your tools, within clear limits.",
+        problem: "An agent that can act on its own can also act wrongly.",
+        fix: "We set each agent's limits and handoffs to people, and test it before launch.",
       },
       {
         title: "Your existing tools",
         problem: "New tools pile up while the ones you have go underused.",
-        fix: "We help you get more from the platforms you already use before adding new ones.",
+        fix: "We start with the AI already inside your platforms before adding new tools.",
       },
     ],
   },
@@ -617,18 +639,18 @@ export const serviceGroups: { title: string; intro: string; areas: ServiceArea[]
     areas: [
       {
         title: "AI governance",
-        problem: "AI without clear rules is a risk waiting to happen.",
-        fix: "We set the policies, checks and controls, and keep them working as you grow.",
+        problem: "Teams already use AI, often with company data and no clear rules.",
+        fix: "We set what AI may do, what data it may touch and when people must review it.",
       },
       {
         title: "Company knowledge",
-        problem: "AI is only as good as what it knows about your business.",
-        fix: "We turn your rules and know-how into a trusted source your AI can rely on.",
+        problem: "How decisions are really made lives in people's heads and old files.",
+        fix: "We capture your rules and exceptions in one source you own and AI can use.",
       },
       {
         title: "Ongoing partnership",
         problem: "AI keeps changing. Your teams need someone in their corner.",
-        fix: "We train your people and stay alongside you as AI becomes part of how you work.",
+        fix: "We train your teams, retest AI when models change and vet new tools with you.",
       },
     ],
   },
@@ -772,15 +794,15 @@ export const roiSteps: { label: string; text: string }[] = [
   { label: "Start where it matters", text: "We find where AI can lift your business most, and where it should not be used." },
   { label: "Work with what you have", text: "We put AI to work inside the tools and systems your teams already rely on." },
   { label: "Govern it for you", text: "We set the rules, checks and controls that keep AI accurate, safe and accountable." },
-  { label: "Keep the value visible", text: "We track what changes, so you always know what AI is doing for your business." },
+  { label: "Keep the value visible", text: "We measure against a baseline taken before launch, so you can see what AI has changed." },
 ];
 
 /* ------------------------------ Approach page ------------------------------ */
 export const approachSteps = [
-  { title: "Discover", text: "We learn how your business runs and where AI could make a real difference." },
-  { title: "Decide", text: "We weigh value, risk and readiness, and agree what to do first, and what not to do." },
-  { title: "Deliver", text: "We put AI to work with your teams, inside the tools you already use." },
-  { title: "Govern", text: "We keep AI safe, accurate and improving long after launch." },
+  { title: "Discover", text: "We walk through how work really gets done, with the people who do it." },
+  { title: "Decide", text: "We score each idea on value, risk and readiness, and agree what to do first." },
+  { title: "Deliver", text: "We redesign the work with your teams and test it before launch." },
+  { title: "Govern", text: "We monitor AI, keep your rules current and retest after major changes." },
 ];
 
 export const engagementModels = [
