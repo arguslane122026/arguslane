@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import PageHeader from "@/components/PageHeader";
+import Section, { SectionIntro, pad } from "@/components/Section";
 import CtaBanner from "@/components/CtaBanner";
-import Reveal from "@/components/Reveal";
-import Arrow from "@/components/Arrow";
 import { allServiceAreas, areaSlug, industries } from "@/lib/content";
 
 export async function generateStaticParams() {
@@ -17,7 +17,19 @@ export async function generateMetadata({ params }: PageProps<"/industries/[slug]
   return ind ? { title: ind.name, description: ind.description } : {};
 }
 
-export default async function IndustryPage({ params }: PageProps<"/industries/[slug]">) {
+/**
+ * The slug is read inside <Suspense> so client navigations between industries stay
+ * instant (Cache Components). Every slug is prerendered, so the fallback rarely shows.
+ */
+export default function IndustryPage({ params }: PageProps<"/industries/[slug]">) {
+  return (
+    <Suspense fallback={<section className="min-h-[60svh] bg-background" aria-busy="true" />}>
+      <Industry params={params} />
+    </Suspense>
+  );
+}
+
+async function Industry({ params }: { params: PageProps<"/industries/[slug]">["params"] }) {
   const { slug } = await params;
   const ind = industries.find((i) => i.slug === slug);
   if (!ind) notFound();
@@ -29,76 +41,60 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
 
   return (
     <>
-      <PageHeader title={ind.name} description={ind.description} />
+      <PageHeader label="Industries" title={ind.name} description={ind.description} />
 
-      <section className="bg-background pb-20 sm:pb-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <ul className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-3">
-            {ind.subsectors.map((s) => (
-              <li key={s} className="bg-background p-7 sm:p-8">
-                <span className="block h-0.5 w-10 bg-accent" aria-hidden="true" />
-                <p className="font-display mt-6 text-xl text-ink">{s}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section className="bg-background pb-16 sm:pb-20">
+        <ul className="shell flex flex-wrap gap-x-6 gap-y-3" aria-label="Sectors">
+          {ind.subsectors.map((s) => (
+            <li key={s} className="flex items-center gap-2.5 text-ink">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+              {s}
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <section className="border-t border-line bg-surface py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <h2 className="font-display text-3xl text-ink sm:text-4xl">Where AI gets stuck</h2>
-            <p className="mt-3 text-muted">Common challenges in this sector.</p>
-          </div>
-          <ol className="border-t border-line lg:col-span-8">
-            {ind.challenges.map((c, i) => (
-              <li key={c} className="flex gap-6 border-b border-line py-6">
-                <span className="pt-1 text-xs font-semibold tracking-[0.16em] text-accent">{String(i + 1).padStart(2, "0")}</span>
-                <span className="text-lg text-ink">{c}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <Section tone="surface">
+        <SectionIntro label="Common challenges" title="where AI gets stuck." />
+        <ol className="mt-12 border-t border-line-strong/60 sm:mt-14">
+          {ind.challenges.map((c, i) => (
+            <li key={c} className="flex items-baseline gap-6 border-b border-line-strong/60 py-6 sm:gap-8">
+              <span className="type-label w-6 shrink-0">{pad(i)}</span>
+              <span className="type-body text-ink/90">{c}</span>
+            </li>
+          ))}
+        </ol>
+      </Section>
 
-      <section className="border-t border-line bg-background py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <h2 className="font-display text-3xl text-ink sm:text-4xl">How we help</h2>
-          <Reveal>
-            <div className="mt-10 grid gap-px overflow-hidden border border-line bg-line md:grid-cols-3">
-              {related.map((a) => (
-                <Link
-                  key={a.title}
-                  href={`/what-we-do#${areaSlug(a.title)}`}
-                  className="group flex h-full flex-col bg-background p-7 transition-colors hover:bg-surface sm:p-8"
-                >
-                  <span className="h-0.5 w-10 bg-accent" aria-hidden="true" />
-                  <h3 className="font-display mt-6 text-2xl text-ink">{a.title}</h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{a.fix}</p>
-                  <span className="mt-8 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-                    Find out more <Arrow />
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <Section hatch>
+        <SectionIntro label="What we do" title="how we help." />
+        <ul className="mt-12 grid gap-10 border-t border-line-strong/60 pt-6 sm:mt-14 md:grid-cols-3 md:gap-12">
+          {related.map((a) => (
+            <li key={a.title}>
+              <Link href={`/what-we-do#${areaSlug(a.title)}`} className="group flex h-full flex-col">
+                <h3 className="type-title text-ink transition-colors group-hover:text-accent">{a.title}</h3>
+                <p className="mt-2 flex-1 text-[0.9375rem] leading-relaxed text-muted">{a.fix}</p>
+                <span className="mt-6 text-[0.9375rem] font-medium text-accent group-hover:underline group-hover:underline-offset-4">
+                  Find out more
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-      <section className="border-t border-line bg-background py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <h2 className="font-display text-2xl text-ink">Explore other industries</h2>
-          <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
-            {others.map((o) => (
-              <li key={o.slug}>
-                <Link href={`/industries/${o.slug}`} className="text-sm text-muted transition hover:text-accent">
-                  {o.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <Section tone="surface" className="py-14! sm:py-16!">
+        <p className="type-label">Explore other industries</p>
+        <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
+          {others.map((o) => (
+            <li key={o.slug}>
+              <Link href={`/industries/${o.slug}`} className="text-[0.9375rem] text-ink transition-colors hover:text-accent">
+                {o.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
       <CtaBanner />
     </>

@@ -1,17 +1,17 @@
 import Hero from "@/components/Hero";
-import Story from "@/components/Story";
-import Statement from "@/components/Statement";
+import WhoWeAre from "@/components/WhoWeAre";
+import WhatWeDo from "@/components/WhatWeDo";
 import AtlasSection from "@/components/AtlasSection";
 import WhyUs from "@/components/WhyUs";
-import Contact from "@/components/Contact";
 import Faq from "@/components/Faq";
+import Contact from "@/components/Contact";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Story />
-      <Statement />
+      <WhoWeAre />
+      <WhatWeDo />
       <AtlasSection />
       <WhyUs />
       <Faq />

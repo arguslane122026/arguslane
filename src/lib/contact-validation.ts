@@ -45,8 +45,11 @@ const DISPOSABLE_DOMAINS = new Set(["grr.la", "nada.email", "discard.email", "te
 
 const EMAIL_RE = /^[^\s@]+@((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63})$/i;
 const PHONE_CHARS_RE = /^\+?[\d\s().-]+$/;
+/* A domain with an optional scheme and path: company.com, https://www.company.co.in/about */
+const WEBSITE_RE = /^(?:https?:\/\/)?(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}(?:[/?#]\S*)?$/i;
 
-export const contactFields = ["first_name", "last_name", "email", "phone", "company"] as const;
+/** In the order they appear on the form, so the first error gets focus. */
+export const contactFields = ["first_name", "last_name", "email", "website", "phone"] as const;
 export type ContactField = (typeof contactFields)[number];
 export type ContactInput = Record<ContactField | "phone_country", string>;
 export type ContactErrors = Partial<Record<ContactField, string>>;
@@ -89,6 +92,14 @@ export function phoneError(country: string, number: string): string | undefined 
   return undefined;
 }
 
+/** The website is optional; when given it must look like a web address. */
+export function websiteError(value: string): string | undefined {
+  const site = value.trim();
+  if (!site) return undefined;
+  if (site.length > 200 || !WEBSITE_RE.test(site)) return "Enter a web address, like company.com.";
+  return undefined;
+}
+
 /** Lower-cases the domain, which is case-insensitive, and keeps the rest as typed. */
 export function normalizeEmail(value: string): string {
   const email = value.trim();
@@ -103,6 +114,8 @@ export function validateContact(input: ContactInput): ContactErrors {
   if (!input.last_name.trim()) errors.last_name = "Enter your last name.";
   const email = emailError(input.email);
   if (email) errors.email = email;
+  const website = websiteError(input.website);
+  if (website) errors.website = website;
   const phone = phoneError(input.phone_country, input.phone);
   if (phone) errors.phone = phone;
   return errors;

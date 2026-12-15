@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
-import OutlineButton from "./OutlineButton";
+import Button from "./Button";
 import { navLinks } from "@/lib/content";
 
 export default function Navbar() {
@@ -40,12 +40,12 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        solid ? "border-b border-line bg-background/85 backdrop-blur-xl" : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 border-b bg-background transition-colors duration-300 ${
+        solid ? "border-line" : "border-transparent"
       }`}
     >
       <nav
-        className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:h-20"
+        className="shell flex h-16 items-center justify-between lg:h-20"
         aria-label="Main"
       >
         <Link href="/" aria-label="ArgusLane home" onClick={close}>
@@ -53,7 +53,7 @@ export default function Navbar() {
         </Link>
 
         <div className="flex items-center gap-8 lg:gap-10">
-          <ul className="hidden items-center gap-9 lg:flex">
+          <ul className="hidden items-center gap-8 lg:flex">
             {navLinks.map((l) => {
               const active = isActive(l.href);
               return (
@@ -61,7 +61,7 @@ export default function Navbar() {
                   <Link
                     href={l.href}
                     aria-current={active ? "page" : undefined}
-                    className={`font-[family-name:var(--font-montserrat)] text-[0.72rem] font-medium tracking-[0.16em] uppercase relative py-2 transition-colors hover:text-ink ${
+                    className={`type-nav py-2 transition-colors hover:text-ink ${
                       active ? "text-ink" : "text-muted"
                     }`}
                   >
@@ -77,7 +77,7 @@ export default function Navbar() {
             {/* <ThemeToggle /> */}
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-ink hover:bg-ink/10 lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-ink hover:bg-surface lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -97,7 +97,7 @@ export default function Navbar() {
           open ? "max-h-[calc(100svh-4rem)]" : "max-h-0"
         }`}
       >
-        <ul className="flex flex-col gap-1 px-5 pb-6 pt-2 sm:px-8">
+        <ul className="shell flex flex-col gap-1 pb-6 pt-2">
           {navLinks.map((l) => {
             const active = isActive(l.href);
             return (
@@ -106,7 +106,7 @@ export default function Navbar() {
                   href={l.href}
                   onClick={close}
                   aria-current={active ? "page" : undefined}
-                  className={`font-[family-name:var(--font-montserrat)] block rounded-lg px-3 py-3 text-2xl font-medium hover:text-accent ${
+                  className={`block rounded-xl px-3 py-3 text-2xl font-medium hover:text-accent ${
                     active ? "text-accent" : "text-ink"
                   }`}
                 >
@@ -116,9 +116,9 @@ export default function Navbar() {
             );
           })}
           <li className="pt-4">
-            <OutlineButton href="/contact" onClick={close} className="flex w-full">
+            <Button href="/contact" onClick={close} className="w-full">
               Contact us
-            </OutlineButton>
+            </Button>
           </li>
         </ul>
       </div>

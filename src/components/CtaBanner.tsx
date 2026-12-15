@@ -1,25 +1,24 @@
-import OutlineButton from "./OutlineButton";
-
-/** Closing call-to-action used at the bottom of inner pages. */
+import Button from "./Button";
+/** Closing call to action at the bottom of inner pages, on the paper band. */
 export default function CtaBanner({
-  title = "Let's talk.",
-  // description = "Tell us what you want AI to do for your business. We will help you find where to start.",
+  title = "let's talk.",
+  description = "Tell us what you want AI to do for your business. We will help you find where to start.",
 }: {
   title?: string;
   description?: string;
 }) {
   return (
-    <section className="border-t border-line bg-background py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <h2 className="font-display max-w-3xl text-4xl leading-[1.05] text-ink sm:text-6xl">
-          {title}
-        </h2>
-        <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-          {/* {description} */}
-        </p>
-        <OutlineButton href="/contact" className="mt-10">
+    <section className="bg-paper py-20 sm:py-28">
+      <div className="shell flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <h2 className="type-heading max-w-2xl text-ink">
+            {title}
+          </h2>
+          <p className="type-body mt-6 max-w-xl text-muted">{description}</p>
+        </div>
+        <Button href="/contact" className="self-start lg:self-auto">
           Contact us
-        </OutlineButton>
+        </Button>
       </div>
     </section>
   );

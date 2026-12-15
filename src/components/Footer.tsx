@@ -5,30 +5,23 @@ import { navLinks } from "@/lib/content";
 // Stamped in at build time (see next.config.ts), so it works in static exports too.
 const year = process.env.BUILD_YEAR;
 
-const link = "text-muted transition hover:text-ink";
-
 export default function Footer() {
   return (
-    <footer className="font-[family-name:var(--font-montserrat)] relative overflow-hidden border-t border-line bg-background">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-col gap-8 py-14 sm:flex-row sm:items-center sm:justify-between">
+    <footer className="border-t border-line bg-background">
+      <div className="shell flex flex-col gap-6 py-10 text-sm text-muted md:flex-row md:items-center md:justify-between">
+        <Link href="/" aria-label="ArgusLane home" className="self-start md:self-auto">
           <Logo />
-          <ul className="flex flex-wrap gap-x-8 gap-y-3 text-sm">
-            {navLinks.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className={link}>
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <div className="border-t border-line">
-        <p className="font-[family-name:var(--font-montserrat)] text-[0.72rem] font-medium tracking-[0.16em] uppercase mx-auto max-w-7xl px-5 py-6 text-muted sm:px-8">
-          © {year} ArgusLane. All rights reserved.
-        </p>
+        </Link>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          {navLinks.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} className="transition-colors hover:text-ink">
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p>© {year} ArgusLane. All rights reserved.</p>
       </div>
     </footer>
   );

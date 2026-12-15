@@ -1,196 +1,391 @@
 @import "tailwindcss";
 
 /* =====================================================================
-   BRAND PALETTE. Change these five values to re-theme both modes.
+   ARGUSLANE UI KIT: one family, five colours, one button.
+   Inter at 400 and 500 only. No colours outside the five below, plus the
+   paper tone #eef3fa, which comes from the logo file.
    ===================================================================== */
 :root {
   --c1: #000000;
-  /* black: used only for text on light accents */
+  /* black: text on light accents only */
   --c2: #092328;
-  /* deep teal: text on light, base of the dark theme */
+  /* deep teal: dark base, text on light */
   --c3: #1f150c;
-  /* warm umber */
+  /* warm umber: contrast bands, error toast */
   --c4: #4a70a9;
   /* steel blue: primary and accent on light */
   --c5: #8fabd4;
   /* sky: accent on dark, tints on light */
+  --paper: #eef3fa;
 
-  /* Light theme (default): white base, brand colour for trust */
+  /* Light theme (default) */
   --bg: #ffffff;
-  --surface: color-mix(in oklab, var(--c5) 11%, #ffffff);
-  --card: color-mix(in oklab, var(--c5) 18%, #ffffff);
+  --surface: color-mix(in oklab, var(--c5) 8%, #ffffff);
+  --card: #ffffff;
   --ink: var(--c2);
-  --muted: color-mix(in oklab, var(--c2) 66%, #ffffff);
-  --line: color-mix(in oklab, var(--c2) 15%, #ffffff);
-  --line-strong: color-mix(in oklab, var(--c2) 38%, #ffffff);
+  /* body text: never lighter than 78% ink */
+  --muted: color-mix(in oklab, var(--c2) 78%, #ffffff);
+  --line: color-mix(in oklab, var(--c2) 14%, #ffffff);
+  --line-strong: color-mix(in oklab, var(--c2) 32%, #ffffff);
   --accent: var(--c4);
   --on-accent: #ffffff;
-  --warm: color-mix(in oklab, var(--c3) 7%, #ffffff);
+  --disabled: color-mix(in oklab, var(--c2) 9%, #ffffff);
   --tint: color-mix(in oklab, var(--c4) 9%, #ffffff);
   color-scheme: light;
 }
 
 /* Dark theme: deep teal, never pure black */
 :root[data-theme="dark"] {
-  --bg: color-mix(in oklab, var(--c2) 62%, #000000);
+  --bg: var(--c2);
   --surface: color-mix(in oklab, var(--c2) 86%, #000000);
-  --card: var(--c2);
-  --ink: #eef3fa;
-  --muted: color-mix(in oklab, var(--c5) 62%, #6f7780);
-  --line: color-mix(in oklab, var(--c5) 18%, transparent);
+  --card: color-mix(in oklab, var(--c2) 90%, var(--c5));
+  --paper: color-mix(in oklab, var(--c2) 80%, var(--c5));
+  --ink: var(--paper);
+  --muted: color-mix(in oklab, #eef3fa 78%, var(--c2));
+  --line: color-mix(in oklab, var(--c5) 20%, transparent);
   --line-strong: color-mix(in oklab, var(--c5) 40%, transparent);
   --accent: var(--c5);
   --on-accent: #000000;
-  --warm: var(--c3);
+  --disabled: color-mix(in oklab, #eef3fa 14%, var(--c2));
   --tint: color-mix(in oklab, var(--c4) 16%, var(--bg));
   color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--bg);
-  --color-card: var(--card);
-  --color-warm: var(--warm);
-  --color-primary: var(--c4);
-  --color-primary-dark: color-mix(in oklab, var(--c4) 70%, black);
-  --color-primary-light: var(--tint);
-  --color-accent: var(--accent);
-  --color-accent-light: var(--tint);
-  --color-on-accent: var(--on-accent);
   --color-surface: var(--surface);
+  --color-paper: var(--paper);
+  --color-card: var(--card);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--tint);
+  --color-on-accent: var(--on-accent);
+  --color-teal: var(--c2);
+  --color-umber: var(--c3);
+  --color-steel: var(--c4);
+  --color-sky: var(--c5);
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-
-  --animate-marquee: marquee 40s linear infinite;
-  --animate-scan: scan 7s ease-in-out infinite;
-  --animate-float: float 9s ease-in-out infinite;
-
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  @keyframes scan {
-
-    0%,
-    100% {
-      transform: translateY(-8%);
-      opacity: 0.0;
-    }
-
-    15%,
-    85% {
-      opacity: 1;
-    }
-
-    50% {
-      transform: translateY(108%);
-    }
-  }
-
-  @keyframes float {
-
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-
-    50% {
-      transform: translateY(-14px);
-    }
-  }
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
 html {
   scrollbar-width: none;
-  /* hide the scrollbar; scrolling still works */
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
   background: var(--bg);
 }
 
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
 body {
   background: var(--color-background);
   color: var(--color-ink);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-sans);
+  font-weight: 400;
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--c5) 35%, transparent);
+  background: color-mix(in oklab, var(--c5) 40%, transparent);
   color: var(--ink);
 }
 
-/* Display type: bold, tight sans-serif for big statements */
-/* Header and footer text */
-.font-montserrat { font-family: var(--font-montserrat), system-ui, sans-serif; }
-.nav-label {
-  font-family: var(--font-montserrat), system-ui, sans-serif;
-  font-size: 0.72rem;
+/* ------------------------------ Layout ------------------------------ */
+
+/* Page-width container used by every section */
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+
+  @media (width >= 64rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Diagonal hatched rule that opens a section */
+@utility hatch {
+  height: 0.75rem;
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--line-strong) 0 1px,
+    transparent 1px 6px
+  );
+  mask-image: linear-gradient(to right, #000, rgb(0 0 0 / 0.45) 45%, rgb(0 0 0 / 0.45) 55%, #000);
+}
+
+/* ------------------------------ Type ------------------------------ */
+
+/* Hero headline */
+@utility type-display {
   font-weight: 500;
-  letter-spacing: 0.16em;
+  font-size: 3rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+
+  @media (width >= 40rem) {
+    font-size: 4.25rem;
+  }
+
+  @media (width >= 64rem) {
+    font-size: 5.5rem;
+  }
+}
+
+/* Section heading: 56 / 500 */
+@utility type-heading {
+  font-weight: 500;
+  font-size: 2.25rem;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+
+  @media (width >= 40rem) {
+    font-size: 2.875rem;
+  }
+
+  @media (width >= 64rem) {
+    font-size: 3.5rem;
+  }
+}
+
+/* Card title: 24 / 500 */
+@utility type-title {
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+/* Body: 18 / 400, line height 1.6 */
+@utility type-body {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+
+  @media (width >= 40rem) {
+    font-size: 1.125rem;
+  }
+}
+
+/* Label: 13 / 500 */
+@utility type-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--accent);
+}
+
+/* Navigation: 13 / 500 caps */
+@utility type-nav {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-.font-display {
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+/* ------------------------------ Buttons ------------------------------ */
+/* Same shape, same height, two themes. 48px tall, 12px radius, 15px / 500.
+   Hover lifts 1px and brightens. Press scales to 98%. */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding-inline: 1.375rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  font-size: 0.9375rem;
   font-weight: 500;
-  letter-spacing: -0.035em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    filter 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px var(--bg),
+      0 0 0 3.5px var(--accent);
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    background: var(--disabled);
+    border-color: transparent;
+    color: color-mix(in oklab, var(--ink) 45%, transparent);
+    transform: none;
+    filter: none;
+    cursor: not-allowed;
+  }
 }
 
-/* Small mono label, the "instrument readout" voice of the brand */
-.label {
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+@utility btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
-/* Fine grid + vignette used behind heroes */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--c5) 7%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--c5) 7%, transparent) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse at 50% 40%, black 30%, transparent 75%);
-}
-
-/* Beveled "slab" card: a nod to tactile dark UI, with a lit top edge */
-.slab {
-  background: transparent;
-  border: 1px solid var(--color-line);
-  transition: border-color 0.3s;
-}
-
-.slab:hover {
+@utility btn-secondary {
+  background: var(--card);
   border-color: var(--line-strong);
+  color: var(--ink);
+
+  &:hover {
+    border-color: var(--ink);
+  }
 }
 
-/* Scroll reveal (driven by <Reveal>) */
-.reveal {
+@utility btn-sm {
+  height: 2.75rem;
+  padding-inline: 1.125rem;
+}
+
+/* ------------------------------ Form fields ------------------------------ */
+
+@utility field {
+  width: 100%;
+  height: 3rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.625rem;
+  background: var(--card);
+  padding-inline: 1rem;
+  font-size: 1rem;
+  color: var(--ink);
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &::placeholder {
+    color: color-mix(in oklab, var(--ink) 45%, transparent);
+  }
+
+  &:focus,
+  &:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent);
+  }
+
+  /* Errors are told apart by a heavier ink border and an icon, never red */
+  &[aria-invalid="true"] {
+    border-color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+}
+
+/* ------------------------------ Cursor ------------------------------ */
+/* Mouse devices only (see Cursor.tsx). Dot follows instantly, ring trails. */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  pointer-events: none;
+  mix-blend-mode: difference;
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.9s cubic-bezier(.2, .7, .2, 1), transform 0.9s cubic-bezier(.2, .7, .2, 1);
-  transition-delay: var(--d, 0ms);
+  transition: opacity 0.2s ease;
 }
 
-.reveal.is-in {
+html.cursor-visible .cursor-dot,
+html.cursor-visible .cursor-ring {
   opacity: 1;
-  transform: none;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 9999px;
+  background: #fff;
+}
+
+.cursor-ring {
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  border: 1.5px solid #fff;
+  border-radius: 9999px;
+  transition:
+    opacity 0.2s ease,
+    width 0.22s ease,
+    height 0.22s ease,
+    margin 0.22s ease,
+    border-radius 0.22s ease,
+    background-color 0.22s ease,
+    border-width 0.22s ease;
+}
+
+/* Link or button: ring grows and fills, dot hides */
+html[data-cursor="link"] .cursor-ring {
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  background: #fff;
+}
+
+html[data-cursor="link"] .cursor-dot {
+  opacity: 0;
+}
+
+/* Text field: ring becomes a caret bar */
+html[data-cursor="text"] .cursor-ring {
+  width: 2px;
+  height: 24px;
+  margin: -12px 0 0 -1px;
+  border-width: 0;
+  border-radius: 1px;
+  background: #fff;
+}
+
+html[data-cursor="text"] .cursor-dot {
+  opacity: 0;
+}
+
+/* Pressed: ring tightens */
+html.cursor-pressed .cursor-ring {
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+}
+
+html.cursor-pressed[data-cursor="link"] .cursor-ring {
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
   }
 
   *,
@@ -202,120 +397,28 @@ body {
   }
 }
 
-
-/* Scroll story: each word brightens as its chapter's scroll progress (--p, 0 to 1) passes it */
-.story-word {
-  opacity: clamp(0.14, calc(0.14 + (var(--p) * var(--n) * 1.3 - var(--i)) * 0.35), 1);
+/* ------------------------------ Scroll animation ------------------------------ */
+/* Hatched rules start closed; Animate.tsx slides them open with the Web Animations API.
+   No fade transitions anywhere on the site.
+   `html.anim` is set before first paint unless the visitor prefers reduced motion,
+   and removed again if the script never loads, so nothing can stay hidden. */
+html.anim [data-draw] {
+  clip-path: inset(0 100% 0 0);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .story-word {
-    opacity: 1;
-  }
+/* FAQ answers open and close smoothly where the browser supports it */
+:root {
+  interpolate-size: allow-keywords;
 }
 
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
-  display: none;
+details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.35s ease,
+    content-visibility 0.35s allow-discrete;
 }
 
-/* Smooth theme switch: colours fade for a moment while the .theme-transition class is on <html> */
-@media (prefers-reduced-motion: no-preference) {
-
-  .theme-transition,
-  .theme-transition *,
-  .theme-transition *::before,
-  .theme-transition *::after {
-    transition-property: background-color, color, border-color, fill, stroke, outline-color !important;
-    transition-duration: 0.6s !important;
-    transition-timing-function: ease !important;
-    transition-delay: 0s !important;
-  }
-}
-/* =====================================================================
-   MOTION (driven by src/components/Motion.tsx)
-   `html.motion` is added before first paint unless the visitor prefers
-   reduced motion, so these hidden states never flash or trap content.
-   ===================================================================== */
-html.motion [data-reveal],
-html.motion [data-reveal-group] > * {
-  opacity: 0;
-  visibility: hidden;
-}
-html.motion [data-reveal-rule] {
-  transform: scaleX(0);
-}
-html.motion [data-scrub-line="x"] {
-  transform: scaleX(0);
-}
-html.motion [data-scrub-line="y"] {
-  transform: scaleY(0);
-}
-[data-reveal-rule],
-[data-scrub-line="x"] {
-  transform-origin: left center;
-}
-[data-scrub-line="y"] {
-  transform-origin: center top;
-}
-[data-scroll-progress] {
-  transform: scaleX(0);
-}
-
-/* Staggered entrance for above-the-fold copy (hero and page headers).
-   Pure CSS so it starts with the first paint, not after hydration. */
-@keyframes enter-up {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-    filter: blur(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-}
-html.motion [data-enter] {
-  animation: enter-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(var(--enter-i, 0) * 110ms + 120ms);
-}
-
-/* Cursor spotlight on cards: position comes from --mx/--my set by Motion.tsx. */
-[data-spotlight] {
-  position: relative;
-  isolation: isolate;
-}
-[data-spotlight]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    color-mix(in oklab, var(--accent) 13%, transparent),
-    transparent 45%
-  );
-}
-@media (hover: hover) and (pointer: fine) {
-  [data-spotlight]:hover::before {
-    opacity: 1;
-  }
-}
-
-/* Soft glow that trails the cursor inside [data-glow-area] sections. */
-[data-glow] {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 36rem;
-  height: 36rem;
-  border-radius: 9999px;
-  pointer-events: none;
-  opacity: 0;
-  filter: blur(40px);
+details[open]::details-content {
+  block-size: auto;
 }

@@ -1,40 +1,22 @@
-import OutlineButton from "./OutlineButton";
-import TextLink from "./TextLink";
+import Button, { TextLink } from "./Button";
 
 export default function Hero() {
   return (
-    <section
-      id="top"
-      className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-background"
-    >
+    <section id="top" className="bg-background pb-24 pt-36 sm:pb-32 sm:pt-44">
+      <div className="shell">
+        <h1 className="type-display max-w-3xl text-ink">clarity before commitment.</h1>
 
-      <div className="relative mx-auto w-full max-w-7xl px-5 pb-24 pt-32 sm:px-8 lg:pt-36">
-        <h1 data-enter className="font-display max-w-5xl text-[2.9rem] leading-[0.98] tracking-tight text-ink sm:text-6xl lg:text-[5.5rem]">
-          clarity before commitment.
-        </h1>
-
-        {/* <p className="mt-2 pl-2 text-xl font-medium text-accent sm:pl-2 sm:text-2xl">
-          Intelligence you can trust
-        </p> */}
-
-        <p data-enter style={{ "--enter-i": 1 } as React.CSSProperties} className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-          Turn AI ambition into work that runs, with a partner that maps the
-          path, proves the value and keeps your people in control.
+        <p className="type-body mt-8 max-w-xl text-muted">
+          We turn AI ambition into work that runs. A partner that maps the path, proves the
+          value, and keeps people in control.
         </p>
 
-        <div data-enter style={{ "--enter-i": 2 } as React.CSSProperties} className="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
-          <OutlineButton href="/contact">Contact us</OutlineButton>
-          <TextLink href="/what-we-do" className="self-center">See what we do</TextLink>
+        <div className="mt-10 flex flex-wrap items-center gap-4">
+          <Button href="/contact">Contact us</Button>
+          <TextLink href="/what-we-do">See what we do</TextLink>
         </div>
 
-        {/* For companies already spending on AI without results */}
-        <p data-enter style={{ "--enter-i": 3 } as React.CSSProperties} className="mt-14 max-w-2xl border-l border-accent pl-5 text-base leading-relaxed text-muted sm:text-lg">
-          <span className="text-ink">Already using AI, but it&apos;s just costing you?</span>{" "}
-          That&apos;s where ArgusLane works best.
-        </p>
-
       </div>
-
     </section>
   );
 }

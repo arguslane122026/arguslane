@@ -1,29 +1,29 @@
 import ArgusRgus from "./ArgusRgus";
 
-// Mark: a flat, frameless "A" drawn as two converging lane lines, with a dot (the Argus eye) as the crossbar.
-// Keep in sync with src/app/icon.svg and public/logo-mark.svg.
-export function LogoMark({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 64 64" aria-hidden="true" className={className}>
-      <path d="M13 53 L32 11" fill="none" stroke="var(--color-primary)" strokeWidth="11" strokeLinecap="round" />
-      <path d="M32 11 L51 53" fill="none" stroke="var(--color-accent)" strokeWidth="11" strokeLinecap="round" />
-      <circle cx="32" cy="41" r="5.5" fill="var(--color-primary-dark)" />
-    </svg>
-  );
-}
+const tones = {
+  // Steel "Argus" on light, sky on dark (the accent token switches with the theme)
+  brand: { argus: "text-accent", lane: "text-ink" },
+  // On steel or photography
+  white: { argus: "text-white", lane: "text-white" },
+  // On sky
+  black: { argus: "text-black", lane: "text-black" },
+};
 
 /**
- * ArgusLane logo: the "A" mark, then the wordmark (bold "Argus" with a dot at the
- * centre of the "g", then light "Lane").
+ * ArgusLane wordmark: bold "Argus" with a dot at the centre of the "g", then regular "Lane".
  */
-export default function Logo({ className = "" }: { className?: string }) {
+export default function Logo({
+  className = "",
+  tone = "brand",
+}: {
+  className?: string;
+  tone?: keyof typeof tones;
+}) {
+  const t = tones[tone];
   return (
-    <span className={`inline-flex items-center gap-2 ${className}`}>
-      <LogoMark className="h-7 w-7 shrink-0 sm:h-8 sm:w-8" />
-      <span className="font-sans text-xl tracking-tight">
-        <ArgusRgus />
-        <span className="font-light text-ink">Lane</span>
-      </span>
+    <span className={`inline-flex items-baseline text-xl tracking-[-0.02em] ${className}`}>
+      <ArgusRgus className={t.argus} />
+      <span className={`font-normal ${t.lane}`}>Lane</span>
     </span>
   );
 }

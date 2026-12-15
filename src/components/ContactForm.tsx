@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import Toast, { CheckIcon, type ToastData } from "./Toast";
+import Toast, { CheckIcon, TOAST_MS, WarningIcon, type ToastData } from "./Toast";
+import { buttonClass } from "./Button";
 import { flagEmoji, type CountryOption } from "@/lib/countries";
 import {
   contactFields,
   emailError,
   phoneError,
+  websiteError,
   validateContact,
   type ContactErrors,
   type ContactField,
@@ -17,12 +19,8 @@ type Status = "idle" | "sending" | "sent";
 
 /** Country code selected when the form opens. */
 const DEFAULT_COUNTRY = "IN";
-/** How long a toast stays up before it closes itself. */
-const TOAST_MS = 6000;
-
-const inputClass =
-  "w-full rounded-sm border border-line bg-background px-4 py-3 text-base text-ink placeholder:text-muted/60 outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/15 aria-[invalid=true]:border-red-500";
-const labelClass = "mb-2 block text-sm font-medium text-ink/80";
+const inputClass = "field";
+const labelClass = "mb-2 block text-sm font-medium text-ink";
 
 export default function ContactForm({ countries }: { countries: CountryOption[] }) {
   const id = useId();
@@ -60,7 +58,8 @@ export default function ContactForm({ countries }: { countries: CountryOption[] 
 
   const fieldError = (name: ContactField) =>
     errors[name] && (
-      <p id={`${id}-${name}-error`} className="mt-2 text-sm text-red-600">
+      <p id={`${id}-${name}-error`} className="mt-2 flex items-start gap-1.5 text-sm text-ink">
+        <WarningIcon className="mt-0.5 h-4 w-4 shrink-0" />
         {errors[name]}
       </p>
     );
@@ -76,14 +75,19 @@ export default function ContactForm({ countries }: { countries: CountryOption[] 
       email: value("email"),
       phone_country: value("phone_country"),
       phone: value("phone"),
-      company: value("company"),
+      website: value("website"),
     };
 
     const found = validateContact(input);
     if (Object.keys(found).length) {
       setErrors(found);
       setStatus("idle");
-      showToast({ kind: "error", title: "Please check the form", text: "A few fields need your attention." });
+      const count = Object.keys(found).length;
+      showToast({
+        kind: "error",
+        title: "Check the form",
+        text: `${count === 1 ? "1 field needs" : `${count} fields need`} a quick fix before we can send this.`,
+      });
       const first = contactFields.find((f) => found[f]);
       if (first) (form.elements.namedItem(first) as HTMLElement | null)?.focus();
       return;
@@ -99,7 +103,7 @@ export default function ContactForm({ countries }: { countries: CountryOption[] 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...input,
-          website: value("website"),
+          fax: value("fax"),
           // Where the visitor came from, for follow-up
           source_page: window.location.pathname,
           ...Object.fromEntries(
@@ -113,7 +117,7 @@ export default function ContactForm({ countries }: { countries: CountryOption[] 
         throw new Error(body.error);
       }
       setStatus("sent");
-      showToast({ kind: "success", title: "Message sent", text: "Thank you. We will get back to you shortly." });
+      showToast({ kind: "success", title: "Message sent", text: "Thanks. We will reply by email to set up a discovery call." });
     } catch (err) {
       setStatus("idle");
       showToast({
@@ -128,18 +132,14 @@ export default function ContactForm({ countries }: { countries: CountryOption[] 
 
   if (status === "sent") {
     return (
-      <div className="flex h-full flex-col items-center justify-center rounded-sm border border-accent/30 bg-accent-light p-10 text-center">
+      <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-line bg-card p-10 text-center">
         {toastEl}
         <CheckIcon className="h-12 w-12 text-accent" />
-        <h3 className="mt-4 text-2xl font-semibold text-accent">Thank you!</h3>
+        <h3 className="type-title mt-4 text-ink">Thank you!</h3>
         <p className="mt-3 text-muted">
-          We have received your message and will get back to you shortly.
+          We have received your message and will reply by email to set up a discovery call.
         </p>
-        <button
-          type="button"
-          onClick={() => setStatus("idle")}
-          className="mt-6 text-sm font-semibold text-accent hover:text-ink"
-        >
+        <button type="button" onClick={() => setStatus("idle")} className={buttonClass("secondary", "sm", "mt-6")}>
           Send another message
         </button>
       </div>
@@ -150,14 +150,14 @@ export default function ContactForm({ countries }: { countries: CountryOption[] 
     <form
       noValidate
       onSubmit={onSubmit}
-      className="relative space-y-5 rounded-sm border border-line bg-background p-6 sm:p-8"
+      className="relative space-y-5 rounded-2xl border border-line bg-card p-6 sm:p-8"
     >
       {toastEl}
       {/* Honeypot: hidden from people, often filled in by bots */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label>
-          Website
-          <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+          Fax
+          <input name="fax" type="text" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
 
@@ -174,29 +174,44 @@ export default function ContactForm({ countries }: { countries: CountryOption[] 
         </div>
       </div>
 
+      <div>
+        <label htmlFor={`${id}-email`} className={labelClass}>Work email</label>
+        <input
+          {...field("email")}
+          type="email"
+          required
+          maxLength={320}
+          autoComplete="email"
+          className={inputClass}
+          placeholder="jane@company.com"
+          onBlur={(e) => {
+            if (e.currentTarget.value.trim()) setFieldError("email", emailError(e.currentTarget.value));
+          }}
+        />
+        {fieldError("email")}
+      </div>
+
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor={`${id}-email`} className={labelClass}>Work email</label>
+          <label htmlFor={`${id}-website`} className={labelClass}>Website</label>
           <input
-            {...field("email")}
-            type="email"
-            required
-            maxLength={320}
-            autoComplete="email"
+            {...field("website")}
+            type="text"
+            inputMode="url"
+            maxLength={200}
+            autoComplete="url"
             className={inputClass}
-            placeholder="jane@company.com"
-            onBlur={(e) => {
-              if (e.currentTarget.value.trim()) setFieldError("email", emailError(e.currentTarget.value));
-            }}
+            placeholder="company.com"
+            onBlur={(e) => setFieldError("website", websiteError(e.currentTarget.value))}
           />
-          {fieldError("email")}
+          {fieldError("website")}
         </div>
         <div>
           <label htmlFor={`${id}-phone`} className={labelClass}>Phone</label>
           <div className="flex">
             {/* The real <select> is stretched invisibly over the flag and code, so it keeps
                 keyboard, screen reader and phone-picker support while looking like the inputs. */}
-            <div className="relative flex shrink-0 items-center gap-2 rounded-l-sm border border-r-0 border-line bg-background pl-3 pr-2.5 text-base text-ink transition focus-within:z-10 focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/15">
+            <div className="field relative z-0 flex w-auto! shrink-0 items-center gap-2 rounded-r-none! pl-3! pr-2.5! focus-within:z-10">
               <span aria-hidden="true" className="text-lg leading-none">{flagEmoji(selected.code)}</span>
               <span aria-hidden="true">+{selected.dial}</span>
               <svg aria-hidden="true" viewBox="0 0 12 12" className="h-3 w-3 text-muted" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -226,7 +241,7 @@ export default function ContactForm({ countries }: { countries: CountryOption[] 
               required
               maxLength={20}
               autoComplete="tel-national"
-              className={`${inputClass} min-w-0 rounded-l-none`}
+              className={`${inputClass} -ml-px min-w-0 rounded-l-none! focus:z-10`}
               placeholder={country === "IN" ? "98765 43210" : "Phone number"}
               onBlur={(e) => {
                 if (e.currentTarget.value.trim()) setFieldError("phone", phoneError(country, e.currentTarget.value));
@@ -237,15 +252,10 @@ export default function ContactForm({ countries }: { countries: CountryOption[] 
         </div>
       </div>
 
-      <div>
-        <label htmlFor={`${id}-company`} className={labelClass}>Company</label>
-        <input {...field("company")} maxLength={200} autoComplete="organization" className={inputClass} placeholder="Company name" />
-      </div>
-
       <button
         type="submit"
         disabled={status === "sending"}
-        className="w-full border border-line-strong px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.24em] text-ink transition hover:border-accent hover:text-accent disabled:opacity-60 sm:w-auto"
+        className={buttonClass("primary", "md", "w-full sm:w-auto")}
       >
         {status === "sending" ? "Sending..." : "Send message"}
       </button>

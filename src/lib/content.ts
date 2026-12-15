@@ -499,31 +499,37 @@ export const processSteps = [
 export const differentiators = [
   {
     title: "Value, not just agents",
+    short: "Value over hype.",
     description:
       "An agent is a means, not the goal. We focus your effort on the work that moves your business, and build only what will pay back.",
   },
   {
     title: "Every layer, not just one",
+    short: "Coverage across every layer.",
     description:
       "Most AI tools automate one layer, such as a chatbot at the front door. We look across the whole cycle, from data and decisions to process and people, and automate the layer that will actually speed it up.",
   },
   {
     title: "Independent",
+    short: "Vendor independence.",
     description:
       "We are not tied to any model or vendor. We test the options on tasks from your own work, and recommend what fits your needs, budget and systems.",
   },
   {
     title: "Honest",
+    short: "Clear go, wait or no-go calls.",
     description:
       "Every idea gets a clear go, wait or no-go, with the reason behind it. When the answer is a better process rather than more AI, we say so.",
   },
   {
     title: "Yours to keep",
+    short: "You own the knowledge.",
     description:
       "Your rules, decision logic and knowledge are captured in a form you own and can export at any time, so the know-how stays with you.",
   },
   {
     title: "Governed after launch",
+    short: "Governance continues after launch.",
     description:
       "We test AI on your real work before launch, then keep watching it: we monitor what it does, keep your rules current and retest after every major change.",
   },
@@ -546,40 +552,40 @@ export const principles = [
 
 export const faqs = [
   {
-    q: "We are new to AI. Where should we start?",
-    a: "Start with a conversation. We help you find where AI can make a real difference, and where it should not be used, before you invest.",
+    q: "What does a first conversation with ArgusLane look like?",
+    a: "We listen first: how your work runs today, where AI already sits and what you need it to change. From there we agree a scope built around the decision in front of you.",
   },
   {
-    q: "Is ArgusLane only for large enterprises?",
-    a: "No. We work with companies of every size and shape each engagement to fit your scale and pace.",
+    q: "Which companies do you partner with?",
+    a: "Companies of every size, from growing businesses to large enterprises, including regulated sectors such as financial services and healthcare. We shape each engagement to your scale and pace.",
   },
   {
-    q: "Do we need to buy new AI tools?",
-    a: "Not necessarily. We start with the AI already built into the platforms you use, and recommend new tools only when they earn their place.",
+    q: "How do you work with the technology we already have?",
+    a: "We start with the AI already built into the platforms your teams use every day, and bring in something new only when it clearly earns its place.",
   },
   {
-    q: "Which AI models and vendors do you work with?",
-    a: "We are vendor neutral. We test options on the same tasks from your own work, check security and data residency, and recommend what fits.",
+    q: "How do you decide which AI models and tools to recommend?",
+    a: "We are independent of every model and vendor. We test the options on real tasks from your work, check security and data residency, and recommend what fits your needs and systems.",
   },
   {
-    q: "How are you different from an AI agent or chatbot company?",
-    a: "Agent and chatbot companies sell their own platform. We start from your work: we help you choose the right tools and keep them governed.",
+    q: "Where does ArgusLane fit alongside AI platforms and agent builders?",
+    a: "Platforms give you strong tools for specific jobs. We sit on your side of the table: we look across your whole operation, decide which layer is worth automating and help the tools you choose work together under one set of controls.",
   },
   {
-    q: "How is ArgusAtlas different from a chatbot that searches our documents?",
-    a: "A document chatbot finds text. ArgusAtlas also holds the rules and exceptions your people apply, controls access and logs every answer.",
+    q: "What makes ArgusAtlas more than a search tool for your documents?",
+    a: "Search finds text. ArgusAtlas also holds the rules and exceptions your people apply, shows each person only what they may see, and keeps a record of every answer and action.",
   },
   {
-    q: "How do you keep our data safe?",
-    a: "We agree data handling before work begins. Your knowledge can stay in your environment, access follows your permissions, and we test for leaks.",
+    q: "How do you protect sensitive and regulated data?",
+    a: "Data handling is agreed before work begins. Your knowledge can stay in your own environment, access follows the permissions you already have, and every answer is logged and auditable.",
   },
   {
-    q: "How long does an engagement take?",
-    a: "It depends on the question you need answered. Some engagements take a few weeks; others run alongside you over time. We agree the scope up front.",
+    q: "How will we know AI is paying off?",
+    a: "Every idea gets a clear go, wait or no-go before you invest. For the ones that go ahead, we measure against a baseline taken before launch, so the change is visible.",
   },
   {
-    q: "Will our team be able to run what you build?",
-    a: "Yes. We train your people and hand over clear guides, and we can stay on to help you govern AI as it grows.",
+    q: "What happens after launch?",
+    a: "What we build is yours to run and to export. We train your teams and hand over clear guides, and we can stay on to monitor, keep rules current and retest after major changes.",
   },
 ];
 

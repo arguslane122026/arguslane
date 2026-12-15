@@ -16,7 +16,8 @@ export async function POST(request: Request) {
   }
 
   // Honeypot: real visitors never see or fill this field. Pretend success so bots learn nothing.
-  if (str(body.website, 200)) return Response.json({ ok: true }, { status: 201 });
+  // (Named "fax" because "website" is now a real field on the form.)
+  if (str(body.fax, 200)) return Response.json({ ok: true }, { status: 201 });
 
   const input: ContactInput = {
     first_name: str(body.first_name, 100),
@@ -24,7 +25,7 @@ export async function POST(request: Request) {
     email: str(body.email, 320),
     phone_country: str(body.phone_country, 2).toUpperCase(),
     phone: str(body.phone, 20),
-    company: str(body.company, 200),
+    website: str(body.website, 200),
   };
 
   // Same rules as the form: work email, valid phone for the chosen country, required fields.
@@ -56,7 +57,7 @@ export async function POST(request: Request) {
 
     const result = await pool.query<{ id: string }>(
       `INSERT INTO contact_submissions
-         (full_name, first_name, last_name, work_email, phone, phone_country, company, message,
+         (full_name, first_name, last_name, work_email, phone, phone_country, website, message,
           source_page, utm_source, utm_medium, utm_campaign, ip_hash, user_agent)
        VALUES ($1, $2, $3, $4, $5, $6, NULLIF($7, ''), NULLIF($8, ''),
                NULLIF($9, ''), NULLIF($10, ''), NULLIF($11, ''), NULLIF($12, ''), $13, $14)
@@ -69,7 +70,7 @@ export async function POST(request: Request) {
         normalizeEmail(input.email),
         phone.e164,
         phone.country,
-        input.company,
+        input.website,
         // The form no longer asks for a message; the column stays for older rows.
         "",
         str(body.source_page, 200),
