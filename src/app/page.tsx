@@ -1,18 +1,20 @@
 import Hero from "@/components/Hero";
-import Services from "@/components/Services";
-import Process from "@/components/Process";
+import Story from "@/components/Story";
+import Statement from "@/components/Statement";
+import AtlasSection from "@/components/AtlasSection";
 import WhyUs from "@/components/WhyUs";
-import Industries from "@/components/Industries";
 import Contact from "@/components/Contact";
+import Faq from "@/components/Faq";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Services />
-      <Process />
+      <Story />
+      <Statement />
+      <AtlasSection />
       <WhyUs />
-      <Industries />
+      <Faq />
       <Contact />
     </>
   );

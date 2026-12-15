@@ -1,40 +1,117 @@
 @import "tailwindcss";
 
 /* =====================================================================
-   BRAND COLOURS: change these two values to re-theme the whole site.
-   Every other colour below is derived from them automatically.
+   BRAND PALETTE. Change these five values to re-theme both modes.
    ===================================================================== */
 :root {
-  --brand-primary: #774d78;
-  --brand-accent: #cb7087;
+  --c1: #000000;
+  /* black: used only for text on light accents */
+  --c2: #092328;
+  /* deep teal: text on light, base of the dark theme */
+  --c3: #1f150c;
+  /* warm umber */
+  --c4: #4a70a9;
+  /* steel blue: primary and accent on light */
+  --c5: #8fabd4;
+  /* sky: accent on dark, tints on light */
+
+  /* Light theme (default): white base, brand colour for trust */
+  --bg: #ffffff;
+  --surface: color-mix(in oklab, var(--c5) 11%, #ffffff);
+  --card: color-mix(in oklab, var(--c5) 18%, #ffffff);
+  --ink: var(--c2);
+  --muted: color-mix(in oklab, var(--c2) 66%, #ffffff);
+  --line: color-mix(in oklab, var(--c2) 15%, #ffffff);
+  --line-strong: color-mix(in oklab, var(--c2) 38%, #ffffff);
+  --accent: var(--c4);
+  --on-accent: #ffffff;
+  --warm: color-mix(in oklab, var(--c3) 7%, #ffffff);
+  --tint: color-mix(in oklab, var(--c4) 9%, #ffffff);
+  color-scheme: light;
 }
 
-/* Design tokens, exposed to Tailwind as utilities:
-   bg-primary, text-primary, border-accent, from-primary, bg-surface, text-ink... */
-@theme inline {
-  /* Brand */
-  --color-primary: var(--brand-primary);
-  --color-primary-dark: color-mix(in oklab, var(--brand-primary) 78%, black);
-  --color-primary-light: color-mix(in oklab, var(--brand-primary) 10%, white);
-  --color-accent: var(--brand-accent);
-  --color-accent-dark: color-mix(in oklab, var(--brand-accent) 75%, black);
-  --color-accent-light: color-mix(in oklab, var(--brand-accent) 14%, white);
+/* Dark theme: deep teal, never pure black */
+:root[data-theme="dark"] {
+  --bg: color-mix(in oklab, var(--c2) 62%, #000000);
+  --surface: color-mix(in oklab, var(--c2) 86%, #000000);
+  --card: var(--c2);
+  --ink: #eef3fa;
+  --muted: color-mix(in oklab, var(--c5) 62%, #6f7780);
+  --line: color-mix(in oklab, var(--c5) 18%, transparent);
+  --line-strong: color-mix(in oklab, var(--c5) 40%, transparent);
+  --accent: var(--c5);
+  --on-accent: #000000;
+  --warm: var(--c3);
+  --tint: color-mix(in oklab, var(--c4) 16%, var(--bg));
+  color-scheme: dark;
+}
 
-  /* Light theme neutrals, lightly tinted with the brand */
-  --color-background: #ffffff;
-  --color-surface: color-mix(in oklab, var(--brand-primary) 4%, white);
-  --color-ink: color-mix(in oklab, var(--brand-primary) 22%, #14101a);
-  --color-muted: color-mix(in oklab, var(--brand-primary) 18%, #5b5560);
-  --color-line: color-mix(in oklab, var(--brand-primary) 14%, white);
+@theme inline {
+  --color-background: var(--bg);
+  --color-card: var(--card);
+  --color-warm: var(--warm);
+  --color-primary: var(--c4);
+  --color-primary-dark: color-mix(in oklab, var(--c4) 70%, black);
+  --color-primary-light: var(--tint);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--tint);
+  --color-on-accent: var(--on-accent);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-scan: scan 7s ease-in-out infinite;
+  --animate-float: float 9s ease-in-out infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes scan {
+
+    0%,
+    100% {
+      transform: translateY(-8%);
+      opacity: 0.0;
+    }
+
+    15%,
+    85% {
+      opacity: 1;
+    }
+
+    50% {
+      transform: translateY(108%);
+    }
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-14px);
+    }
+  }
 }
 
 html {
+  scrollbar-width: none;
+  /* hide the scrollbar; scrolling still works */
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
-  color-scheme: light;
+  background: var(--bg);
 }
 
 body {
@@ -44,22 +121,117 @@ body {
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--brand-accent) 30%, transparent);
-  color: var(--color-ink);
+  background: color-mix(in oklab, var(--c5) 35%, transparent);
+  color: var(--ink);
+}
+
+/* Display type: bold, tight sans-serif for big statements */
+/* Header and footer text */
+.font-montserrat { font-family: var(--font-montserrat), system-ui, sans-serif; }
+.nav-label {
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.font-display {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+/* Small mono label, the "instrument readout" voice of the brand */
+.label {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Fine grid + vignette used behind heroes */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--c5) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--c5) 7%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 40%, black 30%, transparent 75%);
+}
+
+/* Beveled "slab" card: a nod to tactile dark UI, with a lit top edge */
+.slab {
+  background: transparent;
+  border: 1px solid var(--color-line);
+  transition: border-color 0.3s;
+}
+
+.slab:hover {
+  border-color: var(--line-strong);
+}
+
+/* Scroll reveal (driven by <Reveal>) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(.2, .7, .2, 1), transform 0.9s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: var(--d, 0ms);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
 
+
+/* Scroll story: each word brightens as its chapter's scroll progress (--p, 0 to 1) passes it */
+.story-word {
+  opacity: clamp(0.14, calc(0.14 + (var(--p) * var(--n) * 1.3 - var(--i)) * 0.35), 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-word {
+    opacity: 1;
+  }
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth theme switch: colours fade for a moment while the .theme-transition class is on <html> */
+@media (prefers-reduced-motion: no-preference) {
+
+  .theme-transition,
+  .theme-transition *,
+  .theme-transition *::before,
+  .theme-transition *::after {
+    transition-property: background-color, color, border-color, fill, stroke, outline-color !important;
+    transition-duration: 0.6s !important;
+    transition-timing-function: ease !important;
+    transition-delay: 0s !important;
+  }
+}
 /* =====================================================================
    MOTION (driven by src/components/Motion.tsx)
    `html.motion` is added before first paint unless the visitor prefers
@@ -125,7 +297,7 @@ html.motion [data-enter] {
   transition: opacity 0.4s ease;
   background: radial-gradient(
     420px circle at var(--mx, 50%) var(--my, 50%),
-    color-mix(in oklab, var(--brand-accent) 13%, transparent),
+    color-mix(in oklab, var(--accent) 13%, transparent),
     transparent 45%
   );
 }

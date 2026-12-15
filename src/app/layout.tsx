@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Montserrat } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -15,17 +16,25 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   title: {
-    default: "Argus Lane | AI Consulting & Solutions",
-    template: "%s | Argus Lane",
+    default: "ArgusLane | Applied AI Consulting and AI-native Wayfinding",
+    template: "%s | ArgusLane",
   },
   description:
-    "Argus Lane is an AI consulting company helping businesses plan, build and scale AI: strategy, generative AI, AI agents, machine learning, data engineering and responsible AI.",
+    "ArgusLane is an applied AI consulting and AI-native wayfinding firm helping enterprises decide with evidence and deploy with control.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#061619" },
+  ],
 };
 
 // Runs before first paint: opt in to entrance animations (so content can start
@@ -38,13 +47,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
+      data-theme="light"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${montserrat.variable} h-full antialiased [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: motionBootstrap }} />
-      </head>
       <body className="min-h-full flex flex-col">
+        {/* Light theme only while the toggle is hidden. To restore saved themes, use:
+            localStorage.getItem('theme')==='dark'?'dark':'light' */}
+        <Script id="theme-init" strategy="beforeInteractive">
+          {"try{document.documentElement.dataset.theme='light'}catch(e){}"}
+        </Script>
+        <Script id="motion-init" strategy="beforeInteractive">
+          {motionBootstrap}
+        </Script>
         <Motion />
         <Navbar />
         <main className="flex-1">{children}</main>

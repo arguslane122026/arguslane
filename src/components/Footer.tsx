@@ -1,45 +1,23 @@
 import Link from "next/link";
 import Logo from "./Logo";
-import { navLinks, services } from "@/lib/content";
+import { navLinks } from "@/lib/content";
 
-// Cached so the page can still be prerendered; revalidates with the default cache profile.
-async function CurrentYear() {
-  // "use cache";
-  return new Date().getFullYear();
-}
+// Stamped in at build time (see next.config.ts), so it works in static exports too.
+const year = process.env.BUILD_YEAR;
+
+const link = "text-muted transition hover:text-ink";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-primary-light">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
-        <div className="sm:col-span-2 lg:col-span-2">
+    <footer className="font-[family-name:var(--font-montserrat)] relative overflow-hidden border-t border-line bg-background">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="flex flex-col gap-8 py-14 sm:flex-row sm:items-center sm:justify-between">
           <Logo />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-            AI consulting that turns ambition into working systems: strategy,
-            generative AI, agents, machine learning and data.
-          </p>
-        </div>
-
-        <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-primary">Company</h3>
-          <ul className="mt-4 space-y-2.5 text-sm">
+          <ul className="flex flex-wrap gap-x-8 gap-y-3 text-sm">
             {navLinks.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="text-muted hover:text-primary">
+                <Link href={l.href} className={link}>
                   {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-primary">Services</h3>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            {services.slice(0, 5).map((s) => (
-              <li key={s.slug}>
-                <Link href={`/services#${s.slug}`} className="text-muted hover:text-primary">
-                  {s.title}
                 </Link>
               </li>
             ))}
@@ -47,9 +25,9 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-primary/10">
-        <p className="mx-auto max-w-7xl px-5 py-6 text-center text-xs text-muted sm:px-8 sm:text-left">
-          © <CurrentYear /> Argus Lane. All rights reserved.
+      <div className="border-t border-line">
+        <p className="font-[family-name:var(--font-montserrat)] text-[0.72rem] font-medium tracking-[0.16em] uppercase mx-auto max-w-7xl px-5 py-6 text-muted sm:px-8">
+          © {year} ArgusLane. All rights reserved.
         </p>
       </div>
     </footer>

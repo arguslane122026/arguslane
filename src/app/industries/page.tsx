@@ -1,58 +1,56 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import CtaBanner from "@/components/CtaBanner";
+import Reveal from "@/components/Reveal";
+import Arrow from "@/components/Arrow";
 import { industries } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Industries",
   description:
-    "AI use cases Argus Lane delivers across financial services, healthcare, retail, manufacturing, logistics, education, real estate and SaaS.",
+    "Industries ArgusLane focuses on: financial services, healthcare, consumer and retail, industrials and energy, technology, media and telecom, and the public sector.",
 };
 
 export default function IndustriesPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Industries"
-        title="AI expertise, tailored to your sector"
-        description="Every industry has its own data, regulations and workflows. We adapt proven AI patterns to fit yours."
-        backgroundVideo="/video/Industries-robo.mp4"
-        videoPosition="center 25%"
+        title="industries we focus on."
+        description="Every sector has its own rules, data and pressures. We shape our work around them."
       />
 
-      <section className="bg-white py-16 sm:py-24">
-        <div data-reveal-group data-stagger="0.07" className="mx-auto grid max-w-7xl gap-6 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-3 xl:grid-cols-4">
-          {industries.map((ind) => (
-            <article
-              key={ind.name}
-              data-spotlight
-              className="group flex flex-col rounded-2xl border border-line bg-white p-7 shadow-sm shadow-primary/5 transition-[translate,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-xl hover:shadow-primary/10"
-            >
-              <span
-                className="h-1 w-10 rounded-full bg-gradient-to-r from-primary to-accent transition-all group-hover:w-16"
-                aria-hidden="true"
-              />
-              <h2 className="mt-5 text-xl font-semibold text-ink">{ind.name}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{ind.description}</p>
-              <h3 className="mt-6 text-xs font-semibold uppercase tracking-wider text-primary">
-                Example use cases
-              </h3>
-              <ul className="mt-3 space-y-2">
-                {ind.useCases.map((u) => (
-                  <li key={u} className="flex items-start gap-2 text-sm text-ink/85">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                    {u}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
+      <section className="bg-background pb-24 sm:pb-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <Reveal>
+            <div className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+              {industries.map((ind) => (
+                <Link
+                  key={ind.slug}
+                  href={`/industries/${ind.slug}`}
+                  className="group flex h-full flex-col bg-background p-7 transition-colors hover:bg-surface sm:p-8"
+                >
+                  <span className="h-0.5 w-10 bg-accent" aria-hidden="true" />
+                  <h2 className="font-display mt-6 text-2xl text-ink">{ind.name}</h2>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">{ind.description}</p>
+                  <ul className="mt-6 flex-1 space-y-2 border-t border-line pt-5">
+                    {ind.subsectors.map((s) => (
+                      <li key={s} className="text-sm text-ink/85">{s}</li>
+                    ))}
+                  </ul>
+                  <span className="mt-8 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+                    Explore <Arrow />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 
       <CtaBanner
         title="Don't see your industry?"
-        description="Our approach works across sectors. Tell us about your business and we will show you where AI fits."
+        description="Tell us about your business and we will show you where AI fits."
       />
     </>
   );

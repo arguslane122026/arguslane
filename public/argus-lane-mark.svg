@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#8FABD4" stroke-width="2.4" stroke-linejoin="round">
+<g transform="translate(50.00 12.00) rotate(0.00)"><path d="M -8 0 Q 0 -8.5 8 0 Q 0 8.5 -8 0 Z" stroke-width="2"/><circle r="1.7" fill="#8FABD4" stroke="none"/></g>
+<g transform="translate(76.87 23.13) rotate(45.00)"><path d="M -8 0 Q 0 -8.5 8 0 Q 0 8.5 -8 0 Z" stroke-width="2"/><circle r="1.7" fill="#8FABD4" stroke="none"/></g>
+<g transform="translate(88.00 50.00) rotate(90.00)"><path d="M -8 0 Q 0 -8.5 8 0 Q 0 8.5 -8 0 Z" stroke-width="2"/><circle r="1.7" fill="#8FABD4" stroke="none"/></g>
+<g transform="translate(76.87 76.87) rotate(135.00)"><path d="M -8 0 Q 0 -8.5 8 0 Q 0 8.5 -8 0 Z" stroke-width="2"/><circle r="1.7" fill="#8FABD4" stroke="none"/></g>
+<g transform="translate(50.00 88.00) rotate(180.00)"><path d="M -8 0 Q 0 -8.5 8 0 Q 0 8.5 -8 0 Z" stroke-width="2"/><circle r="1.7" fill="#8FABD4" stroke="none"/></g>
+<g transform="translate(23.13 76.87) rotate(225.00)"><path d="M -8 0 Q 0 -8.5 8 0 Q 0 8.5 -8 0 Z" stroke-width="2"/><circle r="1.7" fill="#8FABD4" stroke="none"/></g>
+<g transform="translate(12.00 50.00) rotate(270.00)"><path d="M -8 0 Q 0 -8.5 8 0 Q 0 8.5 -8 0 Z" stroke-width="2"/><circle r="1.7" fill="#8FABD4" stroke="none"/></g>
+<g transform="translate(23.13 23.13) rotate(315.00)"><path d="M -8 0 Q 0 -8.5 8 0 Q 0 8.5 -8 0 Z" stroke-width="2"/><circle r="1.7" fill="#8FABD4" stroke="none"/></g>
+<path d="M 45.80 21.00 L 48.90 40.50 M 54.20 21.00 L 51.10 40.50 M 67.54 26.52 L 55.94 42.50 M 73.48 32.46 L 57.50 44.06 M 79.00 45.80 L 59.50 48.90 M 79.00 54.20 L 59.50 51.10 M 73.48 67.54 L 57.50 55.94 M 67.54 73.48 L 55.94 57.50 M 54.20 79.00 L 51.10 59.50 M 45.80 79.00 L 48.90 59.50 M 32.46 73.48 L 44.06 57.50 M 26.52 67.54 L 42.50 55.94 M 21.00 54.20 L 40.50 51.10 M 21.00 45.80 L 40.50 48.90 M 26.52 32.46 L 42.50 44.06 M 32.46 26.52 L 44.06 42.50" stroke-width="1.5"/>
+<path d="M 50.00 22.00 L 50.00 39.50 M 69.80 30.20 L 57.42 42.58 M 78.00 50.00 L 60.50 50.00 M 69.80 69.80 L 57.42 57.42 M 50.00 78.00 L 50.00 60.50 M 30.20 69.80 L 42.58 57.42 M 22.00 50.00 L 39.50 50.00 M 30.20 30.20 L 42.58 42.58" stroke-width="1.5" stroke-dasharray="3.2 3.2" stroke-linecap="round"/>
+<circle cx="50" cy="50" r="2.6" fill="#8FABD4" stroke="none"/>
+</svg>

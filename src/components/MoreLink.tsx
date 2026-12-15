@@ -12,10 +12,13 @@ export default function MoreLink({
   return (
     <Link
       href={href}
-      className={`group inline-flex items-center gap-2 text-base font-semibold text-primary hover:text-accent-dark ${className}`}
+      className={`group inline-flex items-center gap-3 text-base font-medium text-accent hover:text-ink ${className}`}
     >
       {children}
-      <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
+      <span
+        aria-hidden="true"
+        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line transition group-hover:translate-x-1 group-hover:border-accent"
+      >
         →
       </span>
     </Link>
